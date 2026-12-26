@@ -339,3 +339,5 @@ h2 .grad,h3 .grad{color:var(--text-secondary);background:none!important;-webkit-
 h2 .grad,h3 .grad{color:#CFC7DA}
 .calc-titulo-nw,[data-r="titulo"]{white-space:nowrap}
 .ed-txt-borde{paint-order:stroke;stroke:#14101A;stroke-width:5px;stroke-linejoin:round}
+/* el titular de la caja oscura dentro del artículo, en claro (antes salía oscuro sobre oscuro) */
+.post-cuerpo .articulo .cta-caja h3{color:#F4F2F7}

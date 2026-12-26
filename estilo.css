@@ -1367,3 +1367,4 @@ body:has(.panel.abierto) .movil{display:none}
 #nadie-te-cuenta{padding-bottom:clamp(24px,4vw,56px)}
 #faq{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(24px,4vw,56px)}
 @media(max-width:899px){.cierre{padding-top:28px}.logo3d{width:min(200px,52vw)}}
+.video[hidden]{display:none!important}

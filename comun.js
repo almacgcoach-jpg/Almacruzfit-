@@ -166,6 +166,13 @@ function abreWhatsapp(mensaje){
     var caja = c.closest('label.consent') || c.parentElement;
     if(caja){ caja.hidden = true; caja.style.display = "none"; }
   });
+  /* el texto de privacidad no puede hablar de una casilla que no se ve */
+  f.querySelectorAll('label.consent span').forEach(function(sp){
+    sp.childNodes.forEach(function(n){
+      if(n.nodeType === 3 && n.nodeValue.indexOf('casilla de abajo') > -1)
+        n.nodeValue = n.nodeValue.replace(/\s*Solo te mando correos con consejos si marcas la casilla de abajo;/, ' No te mando correos;');
+    });
+  });
 })();
 
 document.querySelectorAll('form[data-pendiente]').forEach(function(f){
