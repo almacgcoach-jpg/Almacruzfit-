@@ -80,3 +80,8 @@
 .filtro:hover{color:var(--marfil);border-color:rgba(255,46,138,.5)}
 .filtro[aria-pressed="true"]{color:#fff;border-color:transparent;background:var(--grad)}
 .post-tarjeta[hidden]{display:none}
+/* enlaces a herramientas y páginas relacionadas al final del artículo */
+.herramientas{margin-top:40px;padding:22px 24px;border:1px solid var(--linea);border-left:4px solid #D92B7B}
+.herramientas b{display:block;font-family:var(--display);text-transform:uppercase;font-size:16px;letter-spacing:.06em;margin-bottom:10px}
+.herramientas ul{margin:0;padding-left:18px}
+.herramientas li{margin:6px 0}
