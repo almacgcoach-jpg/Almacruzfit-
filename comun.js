@@ -125,6 +125,20 @@ function abreWhatsapp(mensaje){
   return url;  /* si el navegador bloquea la ventana, el aviso enseña un botón para abrirlo a mano */
 }
 
+/* sin base de datos (modo demo) nadie recibe el correo de la guía: no se pide ni se ofrecen correos */
+(function(){
+  if(!window.AC || !AC.datos || AC.datos.real) return;
+  var f = document.getElementById('f-iman');
+  if(!f) return;
+  ['email', 'promo'].forEach(function(n){
+    var c = f.elements[n];
+    if(!c) return;
+    c.required = false;
+    var caja = c.closest('label.consent') || c.parentElement;
+    if(caja){ caja.hidden = true; caja.style.display = "none"; }
+  });
+})();
+
 document.querySelectorAll('form[data-pendiente]').forEach(function(f){
   f.addEventListener('submit', function(e){
     e.preventDefault();
