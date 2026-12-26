@@ -108,15 +108,26 @@ export function monta(caja, op){
     var k = op.quieto ? 1 : .08;
     act.x += (obj.x - act.x) * k; act.y += (obj.y - act.y) * k;
     var vaiven = (op.quieto || arrastre) ? 0 : Math.sin(t * .5) * .05;
-    logo.rotation.x = act.x; logo.rotation.y = act.y + vaiven;
+    giro += (giroObj - giro) * .1;
+    logo.rotation.x = act.x + giro * .25; logo.rotation.y = act.y + vaiven + giro;
     render.render(escena, camara);
-    var falta = Math.abs(obj.x - act.x) + Math.abs(obj.y - act.y) > .001;
+    var falta = Math.abs(obj.x - act.x) + Math.abs(obj.y - act.y) + Math.abs(giroObj - giro) > .001;
     if(visible && (falta || (!op.quieto && !document.hidden))){ requestAnimationFrame(cuadro); }
     else corriendo = false;
   }
   function pide(){ if(!corriendo && visible){ corriendo = true; requestAnimationFrame(cuadro); } }
 
   new IntersectionObserver(function(ent){ visible = ent[0].isIntersecting; if(visible) pide(); }).observe(caja);
+  /* vivo al bajar: gira un poco según pasa por la pantalla (sin sensor ni permisos) */
+  var giro = 0, giroObj = 0;
+  if(!op.quieto && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    window.addEventListener('scroll', function(){
+      if(!visible || arrastre) return;
+      var r = caja.getBoundingClientRect(), vh = window.innerHeight;
+      giroObj = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh)) * -.45;
+      pide();
+    }, {passive: true});
+  }
   window.addEventListener('resize', mide);
   mide();
   requestAnimationFrame(function(){ caja.classList.add('listo'); });

@@ -11,7 +11,10 @@ document.documentElement.classList.add('js');
     panel.classList.toggle('abierto', v);
     abrir.setAttribute('aria-expanded', v ? 'true' : 'false');
     document.body.style.overflow = v ? 'hidden' : '';
-    document.body.classList.toggle('menu-abierto', v);
+    /* al cerrar, el botón de música vuelve cuando el menú ya se ha ido */
+    clearTimeout(estado.t);
+    if(v) document.body.classList.add('menu-abierto');
+    else estado.t = setTimeout(function(){ document.body.classList.remove('menu-abierto'); }, 420);
     if(v && cerrar){
       /* la X aparece justo donde estaba el botón de abrir, para cerrar sin mover el dedo */
       cerrar.style.transform = '';

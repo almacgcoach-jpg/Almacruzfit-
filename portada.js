@@ -31,3 +31,28 @@
     r.classList.add('con-destacada');
   });
 })();
+
+/* movimiento: paralaje suave (solo transform, nada borroso; respeta «reducir movimiento») */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var capas = [].slice.call(document.querySelectorAll('.mi-cambio, .hero .escena'));
+  var movil = document.querySelector('.pd-chat');
+  if(!capas.length) return;
+  var pendiente = false;
+  function pinta(){
+    pendiente = false;
+    var vh = window.innerHeight;
+    if(movil && movil.classList.contains('visto')){
+      var m = movil.getBoundingClientRect(), k = Math.max(-1, Math.min(1, (m.top + m.height / 2 - vh / 2) / vh));
+      movil.style.transform = 'rotateX(' + (k * 16).toFixed(2) + 'deg) rotateY(' + (k * -12).toFixed(2) + 'deg)';
+    }
+    capas.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if(r.bottom < -100 || r.top > vh + 100) return;
+      var c = (r.top + r.height / 2 - vh / 2) / vh;          // -1 arriba … 1 abajo
+      el.style.translate = '0 ' + (c * -22).toFixed(1) + 'px';
+    });
+  }
+  addEventListener('scroll', function(){ if(!pendiente){ pendiente = true; requestAnimationFrame(pinta); } }, {passive: true});
+  pinta();
+})();

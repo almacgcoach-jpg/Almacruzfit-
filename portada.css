@@ -71,3 +71,17 @@
 .resena .destacada::before{content:"«"}.resena .destacada::after{content:"»"}
 .resena.con-destacada blockquote{font-size:15px;color:var(--text-secondary)}
 .resena.con-destacada blockquote .subr{color:var(--text-secondary)!important;font-weight:inherit}
+
+
+/* ---------- movimiento (27-dic-2026): el chat de ejemplo como un móvil en 3D (solo CSS, sin WebGL) ---------- */
+.pd-grid{perspective:1100px}
+.pd-chat{border-radius:34px!important;border:7px solid #241c2c!important;padding:44px 16px 22px!important;max-width:380px;justify-self:center;width:100%;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.9),0 0 0 1px rgba(244,242,247,.08)!important;transform-origin:50% 60%}
+.pd-chat::before{content:"";position:absolute;top:12px;left:50%;width:84px;height:20px;margin-left:-42px;border-radius:12px;background:#0b080e}
+.pd-chat .pd-ej{top:46px!important}
+@media (prefers-reduced-motion:no-preference){
+  .pd-chat.visto{transition:transform .25s linear}
+  .pd-chat .pd-msg{transition:opacity .45s ease,transform .55s cubic-bezier(.23,1,.32,1)}
+  html.js .pd-chat:not(.visto) .pd-msg{opacity:0;transform:translateY(10px)}
+  .pd-chat .pd-alma{transition-delay:.45s}
+}
