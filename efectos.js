@@ -9,7 +9,7 @@
   /* ---------- magenta solo en la acción principal ---------- */
   var principal = /solicitar|enviar|descargar|siguiente/i;
   document.querySelectorAll('.btn-grad').forEach(function(b){
-    if(!principal.test(b.textContent)) b.classList.add('btn-sec');
+    if(!principal.test(b.textContent) && !b.closest('.plan.destacado')) b.classList.add('btn-sec');
   });
 
   /* ---------- subrayado que se dibuja ---------- */
@@ -62,10 +62,10 @@
     var p = progreso;
     var alto = ref.getBoundingClientRect().height || window.innerHeight;
     // camino de la luz al bajar: cara → medalla → piernas, con un vaivén suave
-    var tx = 50 + Math.sin(p * 7) * 9, ty = 13 + suave(p / .72) * 50;
-    var tr = alto * (.07 + suave(p / .2) * .09);           // de un punto a un foco
-    if(p > .7) tr += alto * 1.4 * suave((p - .7) / .25);   // al final se enciende entera
-    if(dedo && ahora < dedoHasta && p <= .8){ tx = dedo.x; ty = dedo.y; tr = Math.max(tr, alto * .17); }
+    var tx = 50 + Math.sin(p * 7) * 9, ty = 13 + suave(p / .5) * 50;
+    var tr = alto * (.13 + suave(p / .15) * .1);           // de un punto a un foco
+    if(p > .5) tr += alto * 1.4 * suave((p - .5) / .25);   // al final se enciende entera
+    if(dedo && ahora < dedoHasta && p <= .6){ tx = dedo.x; ty = dedo.y; tr = Math.max(tr, alto * .17); }
     var k = .16;
     lx += (tx - lx) * k; ly += (ty - ly) * k; lr += (tr - lr) * k;
     foco.style.setProperty('--lx', lx.toFixed(2) + '%');
@@ -76,7 +76,7 @@
     var a = f1.offsetWidth, b = f2.offsetWidth;
     foco.style.setProperty('--f1', (w * .9 - p * (a + w * 1.1)).toFixed(1) + 'px');
     foco.style.setProperty('--f2', (-b - w * .1 + p * (b + w * 1.1)).toFixed(1) + 'px');
-    foco.style.setProperty('--pie', suave((p - .78) / .14).toFixed(3));
+    foco.style.setProperty('--pie', suave((p - .6) / .16).toFixed(3));
     foco.style.setProperty('--pista', (1 - suave((p - .45) / .2)).toFixed(3));
     var quieta = Math.abs(tx - lx) < .1 && Math.abs(ty - ly) < .1 && Math.abs(tr - lr) < .5;
     if(!quieta || (dedo && ahora < dedoHasta)) arranca();

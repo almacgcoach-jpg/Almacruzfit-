@@ -67,3 +67,21 @@ h2 .grad.trazo{position:relative;display:inline-block;white-space:nowrap;color:v
 .lectura i{background:var(--text-secondary)!important}
 .pt-si{border-color:var(--border-subtle)!important}
 @media (min-width:900px){.foco-pie{padding-bottom:40px}.foco-pista{bottom:40px}}
+
+/* ---------- Revisión 26-dic-2026 (móvil) ---------- */
+/* cifras: el valor final desde el principio, con aparición suave */
+.tira b.aparece{opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s ease}
+.tira b.aparece.visto{opacity:1;transform:none}
+/* método: en pantalla pequeña, tarjetas en fila normal (sin apilarse ni taparse) */
+@media (max-width:767px){
+  #metodo .paso{position:relative!important;top:auto!important;transform:none!important;filter:none!important;box-shadow:none}
+}
+/* opiniones: puntos en vez de flechas */
+.carrusel-puntos{gap:4px;margin-top:10px}
+.carrusel-puntos button{width:28px!important;height:28px!important;border:0!important;background:transparent!important;padding:0;display:grid;place-items:center}
+.carrusel-puntos button::after{content:"";width:8px;height:8px;border-radius:50%;background:rgba(244,242,247,.28);transition:width .25s,background .25s}
+.carrusel-puntos button[aria-current]::after{width:22px;border-radius:99px;background:var(--accent-main)}
+/* la foto del escenario: se ve antes y sin aviso encima */
+.foco{height:220vh}
+.foco .oscura{filter:brightness(.34) saturate(.8)}
+.foco-pista{display:none}

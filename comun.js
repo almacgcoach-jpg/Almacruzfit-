@@ -538,7 +538,7 @@ function guardaSolicitud(f, d){
       });
   })();
 
-  /* --- contador de las cifras --- */
+  /* --- cifras: valor final desde el principio, con aparición suave (sin cuenta que enseñe cifras intermedias) --- */
   (function(){
     if(!('IntersectionObserver' in window) || quieto) return;
     var celdas = document.querySelectorAll('.tira b[data-fin]');
@@ -546,18 +546,11 @@ function guardaSolicitud(f, d){
     var io = new IntersectionObserver(function(ent){
       ent.forEach(function(e){
         if(!e.isIntersecting) return;
-        var el = e.target, fin = parseInt(el.dataset.fin, 10), suf = el.dataset.suf || '';
-        var ini = performance.now(), dur = 1100;
-        function paso(ahora){
-          var t = Math.min(1, (ahora - ini) / dur);
-          var suave = 1 - Math.pow(1 - t, 3);
-          el.textContent = Math.round(fin * suave) + suf;
-          if(t < 1) requestAnimationFrame(paso);
-        }
-        requestAnimationFrame(paso);
-        io.unobserve(el);
+        e.target.classList.add('visto');
+        io.unobserve(e.target);
       });
-    }, {threshold: .5});
+    }, {threshold: .3});
+    celdas.forEach(function(c){ c.classList.add('aparece'); });
     celdas.forEach(function(c){ io.observe(c); });
   })();
 })();
@@ -849,9 +842,17 @@ function carrusel(caja, plano){
   var vieja = caja.nextElementSibling;
   if(vieja && vieja.classList.contains('carrusel-nav')) vieja.remove();
   var nav = document.createElement('div'); nav.className = 'carrusel-nav';
-  nav.innerHTML = '<button type="button" aria-label="Anterior">←</button><span class="carrusel-cuenta" aria-live="polite">1 / ' + tarjetas.length + '</span><button type="button" aria-label="Siguiente">→</button>';
+  /* las opiniones llevan puntos en vez de flechas, para no confundirlas con las flechas de las fotos de arriba */
+  if(plano){
+    nav.classList.add('carrusel-puntos');
+    nav.setAttribute('aria-label', 'Opiniones');
+    nav.innerHTML = tarjetas.map(function(_, i){ return '<button type="button" aria-label="Opinión ' + (i + 1) + ' de ' + tarjetas.length + '"></button>'; }).join('');
+  } else {
+    nav.innerHTML = '<button type="button" aria-label="Anterior">←</button><span class="carrusel-cuenta" aria-live="polite">1 / ' + tarjetas.length + '</span><button type="button" aria-label="Siguiente">→</button>';
+  }
   caja.parentNode.insertBefore(nav, caja.nextSibling);
   var cuenta = nav.querySelector('.carrusel-cuenta');
+  var puntos = plano ? Array.prototype.slice.call(nav.children) : [];
   function actual(){
     var c = caja.getBoundingClientRect(), centro = c.left + c.width / 2, mejor = 0, dist = 1e9;
     tarjetas.forEach(function(t, i){ var r = t.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - centro); if(d < dist){ dist = d; mejor = i; } });
@@ -862,13 +863,19 @@ function carrusel(caja, plano){
     var t = tarjetas[i]; if(!t) return;
     caja.scrollTo({left: t.offsetLeft - (caja.clientWidth - t.offsetWidth) / 2, behavior: 'smooth'});
   }
-  nav.children[0].addEventListener('click', function(){ paso(-1); });
-  nav.children[2].addEventListener('click', function(){ paso(1); });
+  if(plano){
+    puntos.forEach(function(b, i){ b.addEventListener('click', function(){ paso(i - actual()); }); });
+  } else {
+    nav.children[0].addEventListener('click', function(){ paso(-1); });
+    nav.children[2].addEventListener('click', function(){ paso(1); });
+  }
   var mueve = !plano && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pendiente = false;
   function pinta(){
     pendiente = false;
-    cuenta.textContent = (actual() + 1) + ' / ' + tarjetas.length;
+    var ya = actual();
+    if(cuenta) cuenta.textContent = (ya + 1) + ' / ' + tarjetas.length;
+    puntos.forEach(function(b, i){ if(i === ya) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     if(!mueve) return;
     var c = caja.getBoundingClientRect(), centro = c.left + c.width / 2;
     tarjetas.forEach(function(t){
@@ -977,7 +984,7 @@ function carrusel(caja, plano){
     es.forEach(function(e){ e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target); });
     barra.classList.toggle('oculta', vistos.size > 0);
   }, {threshold: 0.01, rootMargin: '0px 0px -70px 0px'});
-  document.querySelectorAll('main .btn-grad, .hero-cta, form, footer, .cta-botones').forEach(function(el){
+  document.querySelectorAll('main .btn-grad, main .franja-btn, .hero-cta, form, footer, .cta-botones').forEach(function(el){
     if(!el.closest('.movil') && !el.closest('.top') && !el.closest('.panel')) io.observe(el);
   });
 })();
@@ -988,14 +995,14 @@ function carrusel(caja, plano){
     var f = c.querySelector('form'), vacio = c.querySelector('.calc-vacio'), lleno = c.querySelector('.calc-lleno');
     var wa = c.querySelector('.calc-wa');
     function r(k){ return c.querySelector('[data-r="' + k + '"]'); }
-    var NOMBRES = {nada:'no entreno todavía', fuerza:'entreno fuerza', grasa:'entreno y quiero perder grasa'};
+    var NOMBRES = {nada:'no entreno todavía', fuerza:'entreno fuerza', grasa:'entreno y quiero perder grasa', musculo:'quiero ganar músculo o preparo oposiciones'};
     function pinta(){
       var escrito = String(f.peso.value).trim() !== '';
       var peso = escrito ? parseFloat(String(f.peso.value).replace(',', '.')) : 70;
       var obj = (f.querySelector('input[name="obj"]:checked') || {}).value || 'fuerza';
       var comidas = parseInt(f.comidas.value, 10) || 4;
       if(!(peso >= 35 && peso <= 250)){ vacio.hidden = false; lleno.hidden = true; return; }
-      var gkg = obj === 'nada' ? [0.8, 0.8] : obj === 'grasa' ? [2, 2.2] : [1.6, 2];
+      var gkg = obj === 'nada' ? [0.8, 0.8] : obj === 'grasa' ? [2, 2.2] : obj === 'musculo' ? [1.6, 2.2] : [1.6, 2];
       var a = Math.round(peso * gkg[0] / 5) * 5, b = Math.round(peso * gkg[1] / 5) * 5;
       var texto = a === b ? String(a) : a + '–' + b;
       r('total').textContent = texto;
@@ -1007,6 +1014,8 @@ function carrusel(caja, plano){
       r('comidas').textContent = comidas;
       r('ejemplo').textContent = obj === 'nada'
         ? 'Es el mínimo para estar bien. En cuanto empieces a entrenar fuerza, te conviene el doble.'
+        : obj === 'musculo'
+          ? 'Para ganar músculo o con mucho volumen de entreno, como al preparar unas pruebas físicas: cuanto más entrenas o más te cuesta subir, más cerca de la parte alta.'
         : (obj === 'grasa'
           ? 'Al perder grasa voy a la parte alta: es cuando más fácil es perder músculo. Si tienes bastante grasa que perder, calcula con un peso intermedio entre el actual y tu objetivo.'
           : 'Para que te hagas una idea, 150 g de pechuga de pollo (pesada en crudo) son unos 33 g y dos huevos unos 13 g.');
