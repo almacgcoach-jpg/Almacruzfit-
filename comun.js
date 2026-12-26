@@ -155,6 +155,7 @@ document.querySelectorAll('form[data-pendiente]').forEach(function(f){
       m = 'Hola Alma, me apunto al reto gratis de 7 días.\n\n';
       m += 'Nombre: ' + (d.get('nombre') || '') + '\n';
       m += 'Lo que quiero conseguir: ' + texto(d.get('objetivo')) + '\n';
+      m += 'Al terminar, ¿me cuentas cómo es la asesoría?: ' + (d.get('promo') ? 'sí' : 'no') + '\n';
       m += '\n(Enviado desde la web)';
     } else if(f.id === 'f-plaza'){
       m = 'Hola Alma, quiero pre-inscribirme para una plaza.\n\n';
@@ -212,7 +213,7 @@ document.querySelectorAll('form[data-pendiente]').forEach(function(f){
 
 /* además del WhatsApp, cada solicitud queda guardada en el panel de Alma */
 function guardaSolicitud(f, d){
-  if(!window.AC || !AC.datos) return;
+  if(!window.AC || !AC.datos || !AC.datos.real) return;  /* sin base de datos no se guarda nada */
   function v(k){ return (d.get(k) || '').toString().trim(); }
   AC.datos.enviarSolicitud({
     tipo: f.id === 'f-plaza' ? 'plaza' : f.id === 'f-reto' ? 'reto' : 'guia',
