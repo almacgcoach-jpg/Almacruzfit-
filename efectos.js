@@ -74,8 +74,14 @@
     // la frase cruza: una línea hacia la izquierda y la otra hacia la derecha
     var w = window.innerWidth;
     var a = f1.offsetWidth, b = f2.offsetWidth;
-    foco.style.setProperty('--f1', (w * .9 - p * (a + w * 1.1)).toFixed(1) + 'px');
-    foco.style.setProperty('--f2', (-b - w * .1 + p * (b + w * 1.1)).toFixed(1) + 'px');
+    if(a < w && b < w){
+      // si la frase cabe (móvil), se desliza de un borde al otro sin cortarse nunca
+      foco.style.setProperty('--f1', ((w - a) * (1 - p)).toFixed(1) + 'px');
+      foco.style.setProperty('--f2', ((w - b) * p).toFixed(1) + 'px');
+    } else {
+      foco.style.setProperty('--f1', (w * .9 - p * (a + w * 1.1)).toFixed(1) + 'px');
+      foco.style.setProperty('--f2', (-b - w * .1 + p * (b + w * 1.1)).toFixed(1) + 'px');
+    }
     foco.style.setProperty('--pie', suave((p - .6) / .16).toFixed(3));
     foco.style.setProperty('--pista', (1 - suave((p - .45) / .2)).toFixed(3));
     var quieta = Math.abs(tx - lx) < .1 && Math.abs(ty - ly) < .1 && Math.abs(tr - lr) < .5;

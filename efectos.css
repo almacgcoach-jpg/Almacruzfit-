@@ -85,3 +85,17 @@ h2 .grad.trazo{position:relative;display:inline-block;white-space:nowrap;color:v
 .foco{height:220vh}
 .foco .oscura{filter:brightness(.34) saturate(.8)}
 .foco-pista{display:none}
+
+/* ---------- Revisión 26-dic-2026 noche ---------- */
+/* entrada al bajar: solo opacidad y un desplazamiento corto, nunca borroso */
+.rev{transition:opacity .4s var(--ease-out),transform .4s var(--ease-out)!important}
+html.js .rev:not(.visto){filter:none!important}
+.br-movil,.corte-movil{display:none}
+/* frase que cruza: en móvil cabe entera (dos líneas por frase) y no se corta a media palabra */
+@media (max-width:767px){
+  .corte-movil{display:inline}
+  .foco-frase{justify-content:center;gap:3vh}
+  .foco-frase span{width:max-content;font-size:min(19vw,15vh);line-height:.9;letter-spacing:0}
+}
+/* menú abierto en móvil: si no cabe, se desplaza y los botones de abajo nunca quedan cortados */
+.panel{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}

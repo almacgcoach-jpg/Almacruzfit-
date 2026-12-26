@@ -11,6 +11,7 @@ document.documentElement.classList.add('js');
     panel.classList.toggle('abierto', v);
     abrir.setAttribute('aria-expanded', v ? 'true' : 'false');
     document.body.style.overflow = v ? 'hidden' : '';
+    document.body.classList.toggle('menu-abierto', v);
     if(v && cerrar){
       /* la X aparece justo donde estaba el botón de abrir, para cerrar sin mover el dedo */
       cerrar.style.transform = '';
@@ -35,7 +36,7 @@ document.documentElement.classList.add('js');
     entries.forEach(function(e){
       if(e.isIntersecting){ e.target.classList.add('visto'); io.unobserve(e.target); }
     });
-  }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+  }, {rootMargin:'0px 0px -8% 0px', threshold:0.05});
   items.forEach(function(el){ io.observe(el); });
   /* red de seguridad: solo si el observador no llega a responder */
   var responde = false;
@@ -849,7 +850,7 @@ function carrusel(caja, plano){
     nav.setAttribute('aria-label', 'Opiniones');
     nav.innerHTML = tarjetas.map(function(_, i){ return '<button type="button" aria-label="Opinión ' + (i + 1) + ' de ' + tarjetas.length + '"></button>'; }).join('');
   } else {
-    nav.innerHTML = '<button type="button" aria-label="Anterior">←</button><span class="carrusel-cuenta" aria-live="polite">1 / ' + tarjetas.length + '</span><button type="button" aria-label="Siguiente">→</button>';
+    nav.innerHTML = '<button type="button" aria-label="Foto anterior">←</button><span class="carrusel-cuenta" aria-live="polite">Foto 1 de ' + tarjetas.length + '</span><button type="button" aria-label="Foto siguiente">→</button>';
   }
   caja.parentNode.insertBefore(nav, caja.nextSibling);
   var cuenta = nav.querySelector('.carrusel-cuenta');
@@ -875,7 +876,7 @@ function carrusel(caja, plano){
   function pinta(){
     pendiente = false;
     var ya = actual();
-    if(cuenta) cuenta.textContent = (ya + 1) + ' / ' + tarjetas.length;
+    if(cuenta) cuenta.textContent = 'Foto ' + (ya + 1) + ' de ' + tarjetas.length;
     puntos.forEach(function(b, i){ if(i === ya) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     if(!mueve) return;
     var c = caja.getBoundingClientRect(), centro = c.left + c.width / 2;

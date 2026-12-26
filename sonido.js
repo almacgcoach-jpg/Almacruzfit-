@@ -19,6 +19,11 @@
     '@keyframes sonBarra{from{height:3px}to{height:14px}}' +
     /* en móvil va arriba, en la cabecera junto al menú: así no tapa texto ni la barra fija de abajo */
     '@media(max-width:899px){.sonido{bottom:auto;left:auto;top:calc(7px + env(safe-area-inset-top,0px));right:calc(66px + env(safe-area-inset-right,0px));height:40px;padding:0 13px;z-index:55}.sonido .txt{display:none}}' +
+    /* icono de altavoz: tachado si está en silencio; las barras solo se ven sonando */
+    '.sonido .altavoz{flex:none}.sonido .ondas{display:none}.sonido.on .ondas{display:inline}.sonido.on .mudo{display:none}' +
+    '.sonido:not(.on) .barras{display:none}' +
+    /* con el menú abierto no se ve (no compite con la X) */
+    '.menu-abierto .sonido{display:none}' +
     '@media(prefers-reduced-motion:reduce){.sonido.on .barras i{animation:none;height:10px}}';
   document.head.appendChild(css);
 
@@ -26,7 +31,8 @@
   b.type = 'button'; b.className = 'sonido';
   b.setAttribute('aria-pressed', 'false');
   b.setAttribute('aria-label', 'Activar música');
-  b.innerHTML = '<span class="barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="txt">Música</span>';
+  b.title = 'Música';
+  b.innerHTML = '<svg class="altavoz" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="ondas" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="mudo" d="m16 9 6 6m0-6-6 6"/></svg><span class="barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="txt">Música</span>';
   document.body.appendChild(b);
 
   /* en móvil se alinea con el botón del menú, que cambia de altura al bajar */
