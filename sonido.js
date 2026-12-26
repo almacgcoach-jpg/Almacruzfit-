@@ -17,7 +17,8 @@
     '.sonido.on .barras i{background:var(--accent-main,#D92B7B);animation:sonBarra .9s ease-in-out infinite alternate}' +
     '.sonido.on .barras i:nth-child(2){animation-delay:-.3s}.sonido.on .barras i:nth-child(3){animation-delay:-.6s}.sonido.on .barras i:nth-child(4){animation-delay:-.15s}' +
     '@keyframes sonBarra{from{height:3px}to{height:14px}}' +
-    '@media(max-width:899px){.sonido{bottom:calc(84px + env(safe-area-inset-bottom,0px));height:40px;padding:0 13px}.sonido .txt{display:none}}' +
+    /* en móvil va arriba, en la cabecera junto al menú: así no tapa texto ni la barra fija de abajo */
+    '@media(max-width:899px){.sonido{bottom:auto;left:auto;top:calc(7px + env(safe-area-inset-top,0px));right:calc(66px + env(safe-area-inset-right,0px));height:40px;padding:0 13px;z-index:55}.sonido .txt{display:none}}' +
     '@media(prefers-reduced-motion:reduce){.sonido.on .barras i{animation:none;height:10px}}';
   document.head.appendChild(css);
 
@@ -27,6 +28,19 @@
   b.setAttribute('aria-label', 'Activar música');
   b.innerHTML = '<span class="barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="txt">Música</span>';
   document.body.appendChild(b);
+
+  /* en móvil se alinea con el botón del menú, que cambia de altura al bajar */
+  var mq = window.matchMedia('(max-width:899px)');
+  function alinea(){
+    if(!mq.matches){ b.style.top = ''; return; }
+    var m = document.querySelector('.top .menu-btn, .top button[aria-controls], .top button');
+    if(!m) return;
+    var r = m.getBoundingClientRect();
+    b.style.top = Math.round(r.top + (r.height - 40) / 2) + 'px';
+  }
+  addEventListener('scroll', alinea, {passive: true});
+  addEventListener('resize', alinea);
+  setTimeout(alinea, 0); setTimeout(alinea, 600);
 
   var a = null, ramp = null, quiere = false;
   function fundido(to, done){
