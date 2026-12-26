@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-AfEc5M8EmKyRwNjqf9AtCJ8+xn9EP1LjKsnyEHcbxD4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MJv4MBPonoj+bIOUgCJhzQ6J3FjLB9v4/kv0+LjRcaU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
@@ -352,7 +352,7 @@
   document.getElementById('imprimir').addEventListener('click', function(){ window.print(); });
   document.getElementById('compartir').addEventListener('click', function(){
     /* se comparte la web, no la guía suelta: así quien la recibe deja también sus datos */
-    var url = new URL('../index.html#guia', location.href).href;
+    var url = new URL('../recursos-gratis.html#guia', location.href).href;
     var texto = 'Guía gratis de Alma Cruz: los alimentos con más proteína, cuánta necesitas y 4 recetas rápidas.';
     var aviso = document.getElementById('copiado');
     function porWhatsapp(){ window.open('https://wa.me/?text=' + encodeURIComponent(texto + ' ' + url), '_blank'); }

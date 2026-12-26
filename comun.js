@@ -141,6 +141,7 @@ function abreWhatsapp(mensaje){
   else if(/\/reto\/$/.test(ruta)) msg = 'Hola Alma, quiero información sobre el reto gratis de 7 días.';
   else if(/\/calculadora-baremos-oposiciones\//.test(ruta)) msg = 'Hola Alma, preparo oposiciones y vengo de tu calculadora de baremos. Quiero información.';
   else if(/\/guia\//.test(ruta)) msg = 'Hola Alma, he leído la guía de la proteína y quiero información.';
+  else if(/recursos-gratis/.test(ruta)) msg = 'Hola Alma, vengo de tus recursos gratis de la web y quiero información.';
   else if(/quien-soy/.test(ruta)) msg = 'Hola Alma, he leído tu historia en la web y quiero información.';
   else if(/empezar/.test(ruta)) msg = 'Hola Alma, quiero solicitar una plaza. ¿Me cuentas cómo funciona?';
   else if(/(aviso-legal|privacidad|cookies)/.test(ruta)) msg = 'Hola Alma, tengo una consulta.';

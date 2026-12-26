@@ -1,0 +1,56 @@
+/* Portada corta (26-dic-2026, revisión Gemini, elegida por Nelson). Capa encima del resto de estilos. */
+/* hero: titular y botón en la primera pantalla del móvil; círculo más pequeño y debajo */
+.donde-arriba{order:-5;margin:0 0 14px!important;font-size:12px!important;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary)}
+.hero .avales{margin-top:14px!important;font-size:12px}
+@media (max-width:879px){
+  .hero{padding-top:22px!important}
+  .hero .hero-grid{display:flex!important;flex-direction:column}
+  .hero .hero-grid>div:first-child{order:1}
+  .hero .escena{order:2;width:min(64vw,300px)!important;margin:14px auto 0!important}
+  .hero{padding-bottom:28px!important}
+  .hero h1{font-size:clamp(40px,11.5vw,56px)!important;margin-top:0!important}
+  .hero .eslogan{margin-top:12px!important}
+  .hero .lead{margin-top:10px!important}
+  .hero .hero-cta{margin-top:18px!important}
+  .hero .chapa{display:none}
+}
+/* un solo énfasis: subrayado solo en titulares; en párrafos, negrita sin raya; frase de la foto sin contorno */
+.banda p .subr,.lead .subr{background:none!important;text-decoration:none!important;font-weight:700;color:var(--text-primary)}
+.banda p .subr::after,.lead .subr::after{display:none!important}
+.foco-frase .f2{-webkit-text-stroke:0!important;color:var(--accent-main)!important;opacity:.9}
+/* manifiesto legible desde el principio */
+.remate p,.remate p *{opacity:1!important;filter:none!important;color:var(--text-primary)}
+.remate p .grad{color:var(--accent-main)!important}
+/* planes */
+.precio-dia{margin:6px 0 0;font-size:13px;color:var(--text-secondary)}
+.nota-planes{margin:26px 0 0;max-width:640px;font-size:15px;color:var(--text-secondary);border-top:1px solid var(--border-subtle);padding-top:18px}
+.nota-planes b{color:var(--text-primary)}
+/* constructor de mensaje */
+.constructor{margin-top:30px;padding:clamp(20px,3vw,30px);border:1px solid var(--accent-main);border-radius:20px;background:var(--bg-surface);display:grid;gap:14px;max-width:640px}
+.constructor-tit{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(20px,4.6vw,26px);text-transform:uppercase;line-height:1.1}
+.c-label{display:block;margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #3a3047;background:transparent;color:var(--text-primary);border-radius:99px;padding:10px 15px;font:inherit;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s}
+.chip[aria-pressed="true"]{background:var(--accent-main);border-color:var(--accent-main);color:#fff}
+.constructor textarea{width:100%;min-height:86px;border-radius:12px;border:1px solid #3a3047;background:var(--bg-base);color:var(--text-primary);padding:12px;font:inherit;font-size:15px;resize:vertical}
+.constructor .btn{justify-self:stretch}
+.c-nota{margin:0;font-size:12px;color:var(--text-muted)}
+.c-nota a{color:inherit}
+.form-largo{margin-top:22px}
+.form-largo>summary{cursor:pointer;color:var(--text-secondary);font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+.form-largo[open]>summary{margin-bottom:10px}
+/* recursos compactos */
+.rec-lista{display:grid;gap:0;margin-top:22px;border-top:1px solid var(--border-subtle)}
+@media (min-width:760px){.rec-lista{grid-template-columns:1fr 1fr;column-gap:30px}}
+.rec-lista a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 2px;border-bottom:1px solid var(--border-subtle);color:var(--text-primary);text-decoration:none}
+.rec-lista a b{font-weight:700}
+.rec-lista a span{font-size:13px;color:var(--text-secondary);white-space:nowrap}
+.rec-lista a:hover b{color:var(--accent-main)}
+/* variante sin triángulo */
+.rec-saltos{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.rec-saltos .btn{padding:10px 16px;font-size:14px}
+.hero .donde.donde-arriba{order:-5}
+
+/* foto redonda siempre nítida: sin efecto de entrada ni desenfoque al bajar (iba debajo de los botones y se veía a medias) */
+.hero .escena,.hero .escena .pila,.hero .escena .foto-disco{opacity:1!important;filter:none!important}
+.hero .escena{transform:none!important}
+.hero .escena .foto-disco{animation:none!important}
