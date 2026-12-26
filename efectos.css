@@ -1,0 +1,69 @@
+/* Efectos (26-dic-2026): Alma en magenta y negro con luz, frase que cruza, subrayado que se dibuja, magenta contenido.
+   Capa encima de todo (va después de ventas.css). Quitar este <link> y efectos.js devuelve la portada anterior. */
+
+/* ---------- 1. Alma en magenta y negro + luz que la revela ---------- */
+.foco{position:relative;height:270vh;background:var(--bg-base)}
+.foco-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.foco-escena{position:absolute;inset:58px 0 0 0;touch-action:pan-y;cursor:crosshair}
+.foco-capa{position:absolute;inset:0}
+.foco-capa img{position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-50%);
+  user-select:none;-webkit-user-select:none;pointer-events:none}
+/* el fondo de la foto se funde con la página por los lados (en pantallas anchas) */
+.foco-fondo .oscura{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent)}
+@media (max-aspect-ratio:3/4){.foco-fondo .oscura{-webkit-mask-image:none;mask-image:none}}
+.foco .oscura{filter:brightness(.2) saturate(.7)}
+.foco .luz-img{
+  -webkit-mask-image:radial-gradient(circle var(--lr,0px) at var(--lx,50%) var(--ly,15%),#000 30%,rgba(0,0,0,.55) 62%,transparent 100%);
+  mask-image:radial-gradient(circle var(--lr,0px) at var(--lx,50%) var(--ly,15%),#000 30%,rgba(0,0,0,.55) 62%,transparent 100%)}
+
+/* frase gigante que cruza por detrás de Alma */
+.foco-frase{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:2vh;pointer-events:none}
+.foco-frase span{display:block;white-space:nowrap;font-family:var(--display);font-weight:900;text-transform:uppercase;
+  font-size:clamp(92px,21vh,240px);line-height:.86;letter-spacing:-.02em;will-change:transform}
+.foco-frase .f1{color:var(--text-primary);opacity:.92;transform:translateX(var(--f1,0px))}
+.foco-frase .f2{color:transparent;-webkit-text-stroke:2px rgba(244,242,247,.75);transform:translateX(var(--f2,0px))}
+
+.foco-pie{position:absolute;left:0;right:0;bottom:0;padding:90px 20px calc(110px + env(safe-area-inset-bottom));
+  background:linear-gradient(transparent,rgba(9,7,12,.88) 55%);opacity:var(--pie,0);transform:translateY(calc((1 - var(--pie,0)) * 16px))}
+.foco-pie .wrap{max-width:560px;margin:0 auto;text-align:center}
+.foco-pie .eyebrow{color:var(--text-secondary)}
+.foco-pie p{font-family:var(--display);font-weight:800;font-size:clamp(22px,5.6vw,34px);line-height:1.12;margin:10px 0 0;color:var(--text-primary)}
+.foco-pie small{display:block;margin-top:12px;font-size:11.5px;color:var(--text-muted)}
+.foco-pista{position:absolute;bottom:calc(104px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);margin:0;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary);opacity:var(--pista,1);
+  background:rgba(9,7,12,.6);padding:7px 12px;border-radius:99px;border:1px solid var(--border-subtle);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  .foco{height:auto}
+  .foco-pin{position:relative;height:100svh}
+  .foco .luz-img{-webkit-mask-image:none;mask-image:none}
+  .foco-pie{opacity:1;transform:none}
+  .foco-pista{display:none}
+}
+
+/* ---------- 2. subrayado magenta que se dibuja solo ---------- */
+h2 .grad.trazo{position:relative;display:inline-block;white-space:nowrap;color:var(--text-primary)!important;-webkit-text-fill-color:currentColor}
+.trazo svg{position:absolute;left:-2%;width:104%;bottom:-.2em;height:.36em;overflow:visible;pointer-events:none}
+.trazo path{fill:none;stroke:var(--accent-main);stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke;
+  stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s cubic-bezier(.65,0,.35,1) .25s}
+.trazo.dibujado path{stroke-dashoffset:0}
+.ed-claro .trazo path,#guia .iman .trazo path{stroke:var(--accent-on-light)}
+.ed-claro h2 .grad.trazo,#guia .iman h2 .grad.trazo{color:var(--text-on-light)!important}
+@media (prefers-reduced-motion:reduce){.trazo path{transition:none;stroke-dashoffset:0}}
+
+/* ---------- 4. magenta solo donde importa ---------- */
+/* fuera de la frase clave, los botones principales y la franja, lo demás pasa a blanco roto o gris */
+.btn-grad.btn-sec{background:transparent!important;color:var(--text-primary)!important;border:1px solid rgba(244,242,247,.4)!important}
+.btn-grad.btn-sec:hover{border-color:var(--text-primary)!important}
+.remate p .grad,.remate p .grad .palabra{color:var(--text-primary)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+#errores .grad,#metodo .lead .grad,#metodo p .grad,#por-dentro p .grad,.banda p .grad,#candidatura b.grad,#guia p .grad,
+.plan .sub-plan.grad{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--text-primary)!important}
+.plan .sub-plan.grad{color:var(--text-secondary)!important}
+.precio-desde,.precio-desde b{color:var(--text-primary)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+.pd-ej{color:var(--text-secondary)!important;border-color:var(--border-subtle)!important}
+#dia-real small{color:var(--text-secondary)!important}
+#nadie-te-cuenta i{color:var(--text-muted)!important}
+.ed-mini{color:var(--text-secondary)!important}
+.lectura i{background:var(--text-secondary)!important}
+.pt-si{border-color:var(--border-subtle)!important}
+@media (min-width:900px){.foco-pie{padding-bottom:40px}.foco-pista{bottom:40px}}

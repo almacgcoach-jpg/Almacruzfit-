@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>Los reyes de la proteína · Alma Cruz</title>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/archivo.woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/fuentes.css">
+<style>
+  @page{size:A4;margin:0}
+  :root{--negro:#0b0710;--negro2:#140c1c;--marfil:#f6eef7;--humo:#b9a9c9;--linea:rgba(255,255,255,.12);
+    --grad:linear-gradient(100deg,#9b3fe6,#ff3f95 55%,#ff6a4d);--magenta:#ff3f95;--oro:#f5c33b}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--negro);color:var(--marfil);font-family:Manrope,system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pag{width:210mm;height:297mm;padding:18mm 17mm 16mm;position:relative;overflow:hidden;page-break-after:always;
+    background:radial-gradient(90% 60% at 100% 0%,rgba(155,63,230,.22),transparent 60%),radial-gradient(70% 50% at 0% 100%,rgba(255,63,149,.14),transparent 60%),var(--negro)}
+  .pag:last-child{page-break-after:auto}
+  h1,h2,h3{font-family:Archivo,sans-serif;font-weight:900;margin:0;letter-spacing:-.01em}
+  .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .firma{font-family:Parisienne,cursive;font-weight:400}
+  .eyebrow{font-family:Archivo;font-weight:800;font-size:9.5pt;letter-spacing:.24em;text-transform:uppercase;color:var(--magenta)}
+  .eyebrow i{font-style:normal;color:var(--humo);margin-right:8px}
+  p{font-size:11pt;line-height:1.55;margin:0 0 10px;color:#e6dcea}
+  .pie{position:absolute;left:17mm;right:17mm;bottom:9mm;display:flex;justify-content:space-between;font-size:8.5pt;color:var(--humo);letter-spacing:.06em}
+  .marca{display:flex;align-items:center;gap:10px}
+  .marca b{font-family:Archivo;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:12pt}
+  .marca small{display:block;font-size:7pt;letter-spacing:.24em;color:var(--humo);text-transform:uppercase}
+
+  /* portada */
+  .portada{display:flex;flex-direction:column;justify-content:space-between}
+  .portada h1{font-size:66pt;line-height:.95;margin-top:24mm}
+  .portada .sub{font-size:14pt;max-width:135mm;margin-top:10mm;color:#efe4f2}
+  .portada .lista{display:flex;flex-direction:column;gap:9px;margin-top:9mm}
+  .portada .lista span{font-family:Archivo;font-weight:700;font-size:12pt;display:flex;align-items:center;gap:10px}
+  .portada .lista span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grad)}
+  .portada .lema{font-size:30pt;line-height:1.25;margin-top:6mm;max-width:95mm}
+  .foto{position:absolute;right:-22mm;bottom:22mm;width:118mm;height:118mm;border-radius:50%;overflow:hidden;border:2px solid rgba(255,63,149,.5);
+    box-shadow:0 0 0 10px rgba(155,63,230,.12),0 30px 80px rgba(255,63,149,.25)}
+  .foto img{width:100%;height:100%;object-fit:cover}
+
+  /* tabla de alimentos */
+  h2{font-size:30pt;line-height:1.02;margin:6px 0 4mm}
+  .intro{font-size:11pt;max-width:160mm}
+  .grupo{margin-top:5mm}
+  .grupo h3{font-size:12pt;letter-spacing:.14em;text-transform:uppercase;color:var(--humo);margin-bottom:6px;font-weight:800}
+  table{width:100%;border-collapse:separate;border-spacing:0 5px;table-layout:fixed}
+  td:first-child{width:62mm}
+  td{padding:8px 12px;background:rgba(255,255,255,.04);font-size:10.5pt}
+  td:first-child{border-radius:10px 0 0 10px;font-weight:700;color:var(--marfil)}
+  td:nth-child(2){color:var(--humo)}
+  td:last-child{border-radius:0 10px 10px 0;text-align:right;width:30mm}
+  td:last-child b{font-family:Archivo;font-weight:900;font-size:14pt;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  td:last-child small{color:var(--humo);font-size:8.5pt;margin-left:2px}
+  .nota{font-size:8.8pt;color:var(--humo);margin-top:3mm}
+
+  /* cuánto necesito */
+  .tarjetas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:5mm 0}
+  .tarjeta{border:1px solid var(--linea);border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.03)}
+  .tarjeta b{font-family:Archivo;font-weight:900;font-size:22pt;display:block}
+  .tarjeta span{font-size:10pt;color:#e6dcea}
+  .peso td{text-align:center}
+  .peso td:first-child{text-align:left}
+  .peso thead td{background:none;color:var(--humo);font-size:8.8pt;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+  .peso td:last-child{width:auto}
+  .regla{margin-top:5mm;border-radius:18px;padding:16px 18px;border:1px solid rgba(255,63,149,.35);background:linear-gradient(120deg,rgba(155,63,230,.18),rgba(255,63,149,.08))}
+  .regla h3{font-size:15pt;margin-bottom:6px}
+  .regla p{margin:0}
+
+  /* recetas */
+  .recetas{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:5mm}
+  .receta{border:1px solid var(--linea);border-radius:18px;padding:15px 16px;background:rgba(255,255,255,.035);position:relative}
+  .receta .prot{position:absolute;top:13px;right:14px;font-family:Archivo;font-weight:900;font-size:11pt;padding:4px 10px;border-radius:99px;background:var(--grad);color:#fff}
+  .receta h3{font-size:14pt;line-height:1.12;margin:0 70px 4px 0}
+  .receta .tiempo{font-size:8.8pt;color:var(--magenta);font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+  .receta ul{margin:8px 0 8px;padding-left:16px}
+  .recetas{gap:14px}
+  .receta{padding:18px 18px}
+  .receta li{font-size:10.4pt;line-height:1.45;color:#e6dcea}
+  .receta p{font-size:10.4pt;line-height:1.5;margin:0}
+  .receta h3{font-size:15.5pt}
+  .receta p b{color:var(--marfil)}
+
+  /* cierre */
+  .cierre-guia{display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center}
+  .cierre-guia h2{font-size:40pt}
+  .cierre-guia .firma{font-size:34pt;margin:4mm 0 8mm}
+  .boton{display:inline-block;margin-top:6mm;padding:14px 28px;border-radius:99px;background:var(--grad);color:#fff;text-decoration:none;font-family:Archivo;font-weight:800;font-size:13pt}
+  .contacto{margin-top:8mm;font-size:11pt;color:var(--humo);line-height:1.8}
+  .contacto a{color:var(--marfil);text-decoration:none}
+  .aviso-s{max-width:150mm;margin-top:12mm;font-size:8.5pt;color:var(--humo)}
+
+  /* en pantalla: la guía se lee como una web, también en el móvil */
+  .barra-guia,.aviso-copiado{display:none}
+  @media print{.barra-guia,.aviso-copiado{display:none!important}}
+  @media screen{
+    html,body{background:#07050a}
+    .barra-guia{display:flex;position:sticky;top:0;z-index:5;gap:10px;justify-content:space-between;align-items:center;padding:10px 16px;
+      background:rgba(12,6,18,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,90,176,.18)}
+    .barra-guia a,.barra-guia button{display:inline-flex;align-items:center;gap:7px;color:#f6eef7;text-decoration:none;font-family:Archivo,sans-serif;font-weight:800;font-size:14px;
+      padding:9px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:none;cursor:pointer;transition:transform .15s,border-color .2s}
+    .barra-guia a:active,.barra-guia button:active{transform:scale(.96)}
+    .barra-guia a:hover,.barra-guia button:hover{border-color:#ff3f95}
+    .barra-guia a.pdf{background:linear-gradient(100deg,#9b3fe6,#ff3f95 55%,#ff6a4d);border:0}
+    .acciones-guia{display:flex;gap:8px}
+    .aviso-copiado{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;padding:10px 18px;border-radius:99px;background:#f6eef7;color:#0b0710;font-family:Archivo;font-weight:800;font-size:14px}
+    .aviso-copiado[hidden]{display:none}
+    .pag{width:auto;max-width:820px;height:auto;min-height:0;margin:0 auto;padding:44px 22px 64px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .portada{min-height:auto;gap:22px}
+    .portada h1{font-size:clamp(44px,12vw,82px);margin-top:10px}
+    .portada .sub{margin-top:10px;font-size:17px}
+    .portada .lema{font-size:clamp(26px,7vw,38px)}
+    .foto{position:relative;right:auto;bottom:auto;width:min(78vw,380px);height:min(78vw,380px);margin:8px auto 0}
+    h2{font-size:clamp(28px,7.4vw,40px)}
+    p{font-size:16px}
+    td{font-size:15px}
+    td:first-child{width:auto}
+    td:nth-child(2){font-size:13px}
+    table{table-layout:auto}
+    .tarjetas,.recetas{grid-template-columns:1fr}
+    .receta li,.receta p{font-size:15px}
+    .pie{position:static;margin-top:26px}
+    .cierre-guia h2{font-size:clamp(32px,8vw,48px)}
+    .cierre-guia .firma{font-size:clamp(28px,7vw,40px)}
+    .nota,.aviso-s{font-size:12.5px}
+  }
+  @media screen and (max-width:560px){
+    .barra-guia{padding:8px 12px}
+    .barra-guia .volver span{display:none}
+    .barra-guia a,.barra-guia button{padding:9px 11px;font-size:13px}
+    .acciones-guia{gap:6px}
+  }
+  @media screen and (max-width:380px){
+    .acciones-guia button span{display:none}
+    td{padding:8px 10px}
+    .grupo tr{display:grid;grid-template-columns:1fr auto;margin-bottom:5px;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.04)}
+    .grupo td{background:none}
+    .grupo td:first-child{grid-column:1;grid-row:1;padding-bottom:0}
+    .grupo td:nth-child(2){grid-column:1;grid-row:2;padding-top:2px;font-size:12.5px}
+    .grupo td:last-child{grid-column:2;grid-row:1/3;align-self:center}
+    .grupo table{border-spacing:0}
+  }
+</style>
+<link rel="stylesheet" href="../fonts/alma-cruz-condensed.css">
+<style>h1,h2,h3,.marca b,.tarjeta b{font-family:'Alma Cruz Condensed',Archivo,sans-serif}h1,h2,h3{text-transform:uppercase}</style>
+</head>
+<body>
+<nav class="barra-guia" aria-label="Opciones de la guía">
+  <a href="../index.html" class="volver" aria-label="Volver a la web"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Volver a la web</span></a>
+  <div class="acciones-guia">
+    <a class="pdf" href="los-reyes-de-la-proteina.pdf" target="_blank" rel="noopener" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>PDF</span></a>
+    <button type="button" id="imprimir"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg><span>Imprimir</span></button>
+    <button type="button" id="compartir"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartir</span></button>
+  </div>
+</nav>
+<div class="aviso-copiado" id="copiado" role="status" hidden>Enlace copiado</div>
+
+<!-- 1. Portada -->
+<section class="pag portada">
+  <div class="marca">
+    <svg width="34" height="32" viewBox="0 0 100 92" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b3fe6"/><stop offset=".55" stop-color="#ff3f95"/><stop offset="1" stop-color="#ff6a4d"/></linearGradient></defs><path d="M50 6 L94 84 L6 84 Z" fill="none" stroke="url(#g)" stroke-width="7" stroke-linejoin="round"/><path d="M50 30 L78 78 L22 78 Z" fill="none" stroke="url(#g)" stroke-width="5" stroke-linejoin="round" opacity=".85"/><path d="M38 50 L62 50" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/></svg>
+    <div><b>Alma Cruz</b><small>Nutrición &amp; Fitness</small></div>
+  </div>
+  <div>
+    <span class="eyebrow">Guía gratuita</span>
+    <h1>Los reyes<br>de la <span class="grad">proteína</span></h1>
+    <p class="sub">Qué comer para llegar a tu proteína sin pasarte el día pesando comida, sin botes y sin suplementos.</p>
+    <div class="lista">
+      <span>Los alimentos que más proteína te dan por ración</span>
+      <span>Cuánta necesitas al día según tu peso</span>
+      <span>Cuatro recetas rápidas para resolver la semana</span>
+    </div>
+  </div>
+  <p class="lema firma grad">Come bien.<br>Entrena con cabeza.<br>Para siempre.</p>
+  <div class="foto"><img src="../img/alma-circulo.webp" alt=""></div>
+</section>
+
+<!-- 2. Alimentos -->
+<section class="pag">
+  <span class="eyebrow"><i>01</i>Los reyes</span>
+  <h2>Proteína por <span class="grad">ración real</span></h2>
+  <p class="intro">Ni por 100 gramos ni por raciones de anuncio: lo que te comes de verdad en un plato. Con dos o tres de estos al día ya tienes casi todo hecho.</p>
+
+  <div class="grupo">
+    <h3>Carne, pescado y huevo</h3>
+    <table>
+      <tr><td>Pechuga de pollo</td><td>150 g en crudo (un filete grande)</td><td><b>34</b><small>g</small></td></tr>
+      <tr><td>Pechuga de pavo</td><td>150 g en crudo</td><td><b>33</b><small>g</small></td></tr>
+      <tr><td>Ternera magra</td><td>150 g en crudo (un filete)</td><td><b>32</b><small>g</small></td></tr>
+      <tr><td>Salmón</td><td>150 g en crudo (una rodaja)</td><td><b>30</b><small>g</small></td></tr>
+      <tr><td>Gambas o langostinos</td><td>150 g pelados</td><td><b>28</b><small>g</small></td></tr>
+      <tr><td>Merluza</td><td>150 g en crudo</td><td><b>27</b><small>g</small></td></tr>
+      <tr><td>Atún al natural</td><td>1 lata (unos 80 g escurrido)</td><td><b>20</b><small>g</small></td></tr>
+      <tr><td>Claras de huevo</td><td>150 g (unas 4 o 5 claras)</td><td><b>16</b><small>g</small></td></tr>
+      <tr><td>Huevos</td><td>2 huevos grandes</td><td><b>13</b><small>g</small></td></tr>
+    </table>
+  </div>
+
+  <div class="grupo">
+    <h3>Lácteos</h3>
+    <table>
+      <tr><td>Skyr natural</td><td>1 tarrina de 150 g</td><td><b>16</b><small>g</small></td></tr>
+      <tr><td>Queso fresco batido 0 %</td><td>250 g (una tarrina grande)</td><td><b>20</b><small>g</small></td></tr>
+      <tr><td>Leche</td><td>1 vaso de 250 ml</td><td><b>8</b><small>g</small></td></tr>
+    </table>
+  </div>
+
+  <div class="grupo">
+    <h3>Legumbres y vegetales</h3>
+    <table>
+      <tr><td>Tofu firme</td><td>150 g</td><td><b>18</b><small>g</small></td></tr>
+      <tr><td>Lentejas cocidas</td><td>200 g (un plato)</td><td><b>18</b><small>g</small></td></tr>
+      <tr><td>Garbanzos cocidos</td><td>200 g (un bote pequeño escurrido)</td><td><b>17</b><small>g</small></td></tr>
+      <tr><td>Edamame</td><td>100 g</td><td><b>11</b><small>g</small></td></tr>
+    </table>
+  </div>
+  <p class="nota">Valores aproximados. Cambian un poco según la marca y el corte: mira la etiqueta cuando la tengas a mano.</p>
+  <div class="pie"><span>Alma Cruz · Nutrición &amp; Fitness</span><span>almacruzfit.es</span></div>
+</section>
+
+<!-- 3. Cuánta necesito -->
+<section class="pag">
+  <span class="eyebrow"><i>02</i>Tu número</span>
+  <h2>¿Cuánta proteína <span class="grad">necesitas?</span></h2>
+  <p class="intro">Depende de tu peso y de cuánto te mueves. Busca tu fila y quédate con el rango: no hace falta clavarlo cada día, sí acercarte la mayoría de días.</p>
+
+  <div class="tarjetas">
+    <div class="tarjeta"><b>1,2 g</b><span>por kilo de peso al día si te mueves, pero aún no entrenas fuerza.</span></div>
+    <div class="tarjeta"><b class="grad">1,6 a 2 g</b><span>por kilo de peso al día si entrenas fuerza o estás perdiendo grasa y quieres conservar el músculo.</span></div>
+  </div>
+
+  <table class="peso">
+    <thead><tr><td>Tu peso</td><td>Te mueves</td><td>Entrenas fuerza</td></tr></thead>
+    <tr><td>50 kg</td><td>60 g</td><td><b>80 a 100</b><small>g</small></td></tr>
+    <tr><td>60 kg</td><td>72 g</td><td><b>96 a 120</b><small>g</small></td></tr>
+    <tr><td>70 kg</td><td>84 g</td><td><b>112 a 140</b><small>g</small></td></tr>
+    <tr><td>80 kg</td><td>96 g</td><td><b>128 a 160</b><small>g</small></td></tr>
+    <tr><td>90 kg</td><td>108 g</td><td><b>144 a 180</b><small>g</small></td></tr>
+    <tr><td>100 kg</td><td>120 g</td><td><b>160 a 200</b><small>g</small></td></tr>
+  </table>
+
+  <div class="regla">
+    <h3>La regla fácil: <span class="grad">proteína en cada comida</span></h3>
+    <p>Reparte el total en 3 o 4 comidas de unos 25 a 40 g cada una. En la práctica: que una cuarta parte de tu plato sea uno de los reyes de la página anterior, y el resto verdura, un hidrato y un poco de grasa buena.</p>
+  </div>
+  <p class="nota" style="margin-top:5mm">Si tienes alguna enfermedad renal, estás embarazada o tomas medicación, ajusta estas cantidades con tu médico antes de cambiar nada.</p>
+  <div class="pie"><span>Alma Cruz · Nutrición &amp; Fitness</span><span>almacruzfit.es</span></div>
+</section>
+
+<!-- 4. Recetas -->
+<section class="pag">
+  <span class="eyebrow"><i>03</i>A la cocina</span>
+  <h2>Cuatro recetas que <span class="grad">te salvan la semana</span></h2>
+  <p class="intro">Rápidas, con ingredientes de cualquier súper y con más de 30 g de proteína por plato.</p>
+
+  <div class="recetas">
+    <div class="receta">
+      <span class="prot">36 g</span>
+      <span class="tiempo">Desayuno · 10 min</span>
+      <h3>Tortilla de claras con espinacas</h3>
+      <ul>
+        <li>2 huevos y 150 g de claras</li>
+        <li>Un puñado de espinacas y media cebolla</li>
+        <li>50 g de queso fresco en dados</li>
+      </ul>
+      <p><b>Cómo:</b> sofríe la cebolla y las espinacas con unas gotas de aceite, añade los huevos batidos con las claras y, al cuajar, el queso por encima. Dobla y listo.</p>
+    </div>
+
+    <div class="receta">
+      <span class="prot">34 g</span>
+      <span class="tiempo">Desayuno o merienda · 3 min</span>
+      <h3>Bol de skyr con fruta y nueces</h3>
+      <ul>
+        <li>2 tarrinas de skyr natural (300 g)</li>
+        <li>Una pieza de fruta troceada</li>
+        <li>15 g de nueces y canela</li>
+      </ul>
+      <p><b>Cómo:</b> skyr al fondo, fruta encima y las nueces picadas. Si te gusta dulce, canela antes que azúcar.</p>
+    </div>
+
+    <div class="receta">
+      <span class="prot">37 g</span>
+      <span class="tiempo">Comida · 10 min</span>
+      <h3>Ensalada de garbanzos y atún</h3>
+      <ul>
+        <li>200 g de garbanzos cocidos, enjuagados</li>
+        <li>1 lata de atún al natural</li>
+        <li>Tomate, pepino, cebolla morada y pimiento</li>
+        <li>Aceite de oliva, vinagre y comino</li>
+      </ul>
+      <p><b>Cómo:</b> trocea la verdura, mezcla con los garbanzos y el atún, y aliña. Aguanta dos días en un táper.</p>
+    </div>
+
+    <div class="receta">
+      <span class="prot">38 g</span>
+      <span class="tiempo">Cena · 25 min de horno</span>
+      <h3>Pollo en bandeja con verduras</h3>
+      <ul>
+        <li>150 g de pechuga de pollo en tiras</li>
+        <li>Calabacín, pimiento, cebolla y champiñón</li>
+        <li>Una patata pequeña en dados</li>
+        <li>Pimentón, ajo en polvo y orégano</li>
+      </ul>
+      <p><b>Cómo:</b> todo a una bandeja con las especias y una cucharada de aceite. Horno a 200 °C unos 25 minutos, removiendo a mitad. Haz doble y tienes la comida de mañana.</p>
+    </div>
+  </div>
+  <p class="nota" style="margin-top:5mm">Proteína aproximada por ración, calculada con los valores de la página 2.</p>
+  <div class="pie"><span>Alma Cruz · Nutrición &amp; Fitness</span><span>almacruzfit.es</span></div>
+</section>
+
+<!-- 5. Cierre -->
+<section class="pag cierre-guia">
+  <span class="eyebrow">Y ahora qué</span>
+  <h2 style="margin-top:6mm">Saber qué comer<br><span class="grad">es el primer paso</span></h2>
+  <p class="firma grad">Un deseo no cambia nada.<br>Una decisión lo cambia todo.</p>
+  <p style="max-width:140mm;font-size:12pt">Esta guía te da la base. Si quieres un plan escrito para ti, con tu entrenamiento, tus horarios y revisiones periódicas, escríbeme y te digo de verdad si puedo ayudarte.</p>
+  <a class="boton" href="https://wa.me/34658937953?text=Hola%20Alma%2C%20he%20le%C3%ADdo%20la%20gu%C3%ADa%20de%20la%20prote%C3%ADna%20y%20quiero%20informaci%C3%B3n">Escribirme por WhatsApp</a>
+  <div class="contacto">
+    WhatsApp <a href="https://wa.me/34658937953">658 93 79 53</a><br>
+    Instagram <a href="https://www.instagram.com/almacruz.fit/">@almacruz.fit</a><br>
+    <a href="https://almacruzfit.es">almacruzfit.es</a>
+  </div>
+  <p class="aviso-s">Esta guía es información general y no sustituye el consejo de un profesional sanitario. Online en toda España · Presencial en Madrid y Sevilla.</p>
+</section>
+
+<script>
+  /* que la guía abra siempre desde la portada, aunque vengas del final de la web */
+  if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  function arriba(){ window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; }
+  arriba(); addEventListener('DOMContentLoaded', arriba); addEventListener('load', arriba); addEventListener('pageshow', arriba);
+  document.getElementById('imprimir').addEventListener('click', function(){ window.print(); });
+  document.getElementById('compartir').addEventListener('click', function(){
+    /* se comparte la web, no la guía suelta: así quien la recibe deja también sus datos */
+    var url = new URL('../index.html#guia', location.href).href;
+    var texto = 'Guía gratis de Alma Cruz: los alimentos con más proteína, cuánta necesitas y 4 recetas rápidas.';
+    var aviso = document.getElementById('copiado');
+    function porWhatsapp(){ window.open('https://wa.me/?text=' + encodeURIComponent(texto + ' ' + url), '_blank'); }
+    if(navigator.share){ navigator.share({title: 'Los reyes de la proteína · Alma Cruz', text: texto, url: url}).catch(function(){}); return; }
+    if(navigator.clipboard){
+      navigator.clipboard.writeText(url).then(function(){ aviso.hidden = false; setTimeout(function(){ aviso.hidden = true; }, 2200); }, porWhatsapp);
+    } else porWhatsapp();
+  });
+</script>
+<script src="../config.js"></script>
+<script src="../datos.js"></script>
+</body>
+</html>

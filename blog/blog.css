@@ -1,0 +1,82 @@
+/* Alma Cruz — blog. Se carga después de estilo.css y solo añade lo propio del blog. */
+
+/* portada del blog: tarjetas */
+.post-lista{display:grid;gap:18px}
+@media(min-width:760px){.post-lista{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.post-lista:not(.dos){grid-template-columns:repeat(3,1fr)}.post-lista:not(.dos) > :last-child:nth-child(3n+1){grid-column:1/-1}}
+.post-lista.dos{margin-top:18px}
+.post-tarjeta{
+  position:relative;display:flex;flex-direction:column;gap:12px;padding:26px 24px 22px;
+  border:1px solid var(--linea);border-radius:22px;text-decoration:none;color:var(--marfil);
+  background:linear-gradient(160deg,rgba(139,47,214,.10),rgba(255,46,138,.03) 60%,transparent),var(--carta);
+  transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .4s;
+}
+.post-tarjeta::before{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+  background:var(--grad);opacity:0;transition:opacity .3s;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.post-tarjeta:hover{transform:translateY(-4px);box-shadow:0 22px 50px -26px rgba(255,46,138,.55)}
+.post-tarjeta:hover::before,.post-tarjeta:focus-visible::before{opacity:1}
+.post-tarjeta h2,.post-tarjeta h3{font-size:clamp(21px,2.6vw,25px);line-height:1.02}
+.post-tarjeta p{color:var(--humo);font-size:14.5px;line-height:1.55;flex:1}
+.post-cat{
+  align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;
+  padding:6px 11px;border-radius:99px;border:1px solid rgba(255,46,138,.35);color:var(--magenta);background:rgba(255,46,138,.06)
+}
+.post-pie{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--humo);display:flex;justify-content:space-between;align-items:center}
+.post-pie i{font-style:normal;font-size:18px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform .3s}
+.post-tarjeta:hover .post-pie i{transform:translateX(4px)}
+
+/* cabecera de artículo */
+.post-cab h1{font-size:clamp(32px,6.4vw,58px)}
+.migas{display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--humo);margin-bottom:22px}
+.migas a{color:var(--humo);text-decoration:none}
+.migas a:hover{color:var(--marfil)}
+.migas span{opacity:.6}
+.post-meta{display:flex;align-items:center;gap:12px;margin-top:26px;font-size:13.5px;color:var(--humo)}
+.post-meta img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,46,138,.45)}
+.post-meta b{color:var(--marfil)}
+
+/* cuerpo de artículo: más aire para leer */
+.post-cuerpo{padding-top:clamp(40px,6vw,64px)}
+.articulo{margin:0 auto;max-width:70ch}
+.articulo > p:first-child{font-size:18px;color:var(--marfil)}
+.articulo p,.articulo li{font-size:16.5px;line-height:1.78}
+.articulo h2{scroll-margin-top:90px;margin-top:52px}
+.articulo h3{text-transform:none;letter-spacing:0;font-family:var(--body);font-weight:800;font-size:18px}
+.articulo ol li::marker{color:var(--magenta);font-weight:800}
+.articulo ul li::marker{color:var(--magenta)}
+.articulo table{display:block;overflow-x:auto;border-radius:14px}
+.articulo td:last-child{white-space:nowrap}
+
+/* caja de llamada a la acción */
+.cta-caja{
+  position:relative;margin:44px 0;padding:28px 26px;border-radius:24px;overflow:hidden;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(139,47,214,.30),transparent 60%),radial-gradient(90% 80% at 0% 100%,rgba(255,46,138,.18),transparent 60%),var(--negro-2);
+  border:1px solid rgba(255,46,138,.35);
+}
+.cta-caja .eyebrow{color:var(--magenta)}
+.cta-caja h3{font-family:var(--display);text-transform:uppercase;font-size:clamp(26px,4vw,34px);margin:10px 0 10px;line-height:1}
+.cta-caja p{color:#e6dcea;font-size:15.5px;margin-bottom:18px}
+.cta-botones{display:flex;flex-wrap:wrap;gap:10px}
+.articulo .cta-botones a{color:#fff;text-decoration:none}
+.articulo .cta-botones .btn-line{color:var(--marfil)}
+
+/* firma de la autora */
+.autora{display:flex;gap:18px;align-items:flex-start;margin-top:48px;padding-top:28px;border-top:1px solid var(--linea)}
+.autora img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;border:2px solid rgba(255,46,138,.45)}
+.autora b{font-family:var(--display);text-transform:uppercase;font-size:18px;letter-spacing:.04em}
+.autora p{font-size:14.5px;margin-top:6px}
+.nota-salud{margin-top:22px;font-size:13px !important;opacity:.8}
+
+.relacionados{border-top:1px solid var(--linea);background:var(--negro-2)}
+
+/* filtros por tema en la portada de la sección */
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filtro{font:inherit;font-size:13px;font-weight:800;letter-spacing:.04em;padding:9px 16px;border-radius:99px;cursor:pointer;
+  border:1px solid var(--linea);background:transparent;color:var(--humo);transition:color .2s,border-color .2s,background .2s}
+.filtro:hover{color:var(--marfil);border-color:rgba(255,46,138,.5)}
+.filtro[aria-pressed="true"]{color:#fff;border-color:transparent;background:var(--grad)}
+.post-tarjeta[hidden]{display:none}

@@ -1,0 +1,54 @@
+/* Alma Cruz — reto de 7 días. Se carga después de estilo.css y blog.css; editorial.css va encima. */
+
+/* los 7 días como puntos, arriba de cada día */
+.reto-puntos{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 22px;flex-wrap:wrap}
+.reto-puntos li{margin:0}
+.reto-puntos a{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--linea);
+  color:var(--humo);text-decoration:none;font-family:var(--display);font-weight:900;font-size:14px;transition:border-color .2s,background .2s,color .2s}
+.reto-puntos a:hover{border-color:var(--magenta);color:var(--marfil)}
+.reto-puntos li.hecho a{background:var(--magenta);border-color:var(--magenta);color:#fff}
+.reto-puntos li.hoy a{border:2px solid var(--magenta);color:var(--marfil)}
+.reto-puntos li.hoy.hecho a{color:#fff}
+
+/* el paso del día: la caja principal */
+.reto-paso{border:1px solid var(--linea);border-left:4px solid var(--magenta);border-radius:16px;background:var(--carta);
+  padding:clamp(20px,3.4vw,30px);margin:0 0 26px}
+.reto-paso .eyebrow{display:block;margin-bottom:12px;color:var(--magenta)}
+.reto-paso ol,.reto-paso ul{margin-top:6px}
+.reto-paso li{margin-bottom:10px}
+.reto-paso p:last-child,.reto-paso li:last-child{margin-bottom:0}
+
+.reto-minimo{border:1px dashed var(--linea);border-radius:14px;padding:16px 18px;margin:0 0 34px}
+.reto-minimo b{display:block;font-family:var(--display);text-transform:uppercase;letter-spacing:.04em;font-size:15px;margin-bottom:6px;color:var(--marfil)}
+.reto-minimo p{margin:0;color:var(--humo)}
+
+/* el circuito del día 4 */
+.reto-circuito{display:grid;gap:10px;margin:0 0 26px}
+.reto-circuito > div{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--linea);border-radius:14px;background:var(--carta);padding:14px 16px}
+.reto-circuito b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--magenta);color:#fff;font-family:var(--display);font-weight:900;font-size:15px}
+.reto-circuito strong{display:block;color:var(--marfil);margin-bottom:3px}
+.reto-circuito p{margin:0;font-size:15px;color:var(--humo)}
+
+/* marcar el día y contárselo a Alma */
+.reto-hecho{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:38px 0 8px;padding-top:26px;border-top:1px solid var(--linea)}
+.reto-hecho .btn{text-decoration:none}
+.articulo .reto-hecho .btn-grad{color:#fff}
+.articulo .reto-hecho .btn-line{color:var(--marfil)}
+.reto-hecho.ya .btn-grad{background:var(--status-ok,#5EB88A)!important;border-color:transparent}
+.reto-guardado{width:100%;margin:4px 0 0;font-size:13px!important;color:var(--humo)}
+
+.reto-nav{display:flex;justify-content:space-between;gap:12px;margin-top:34px;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.articulo .reto-nav a{text-decoration:none}
+
+/* inscripción */
+.reto-objetivo{border:0;padding:0;margin:4px 0 0;min-width:0}
+.reto-objetivo legend{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--humo);padding:0;margin-bottom:10px}
+.opciones.dos{grid-template-columns:1fr 1fr}
+.opciones.dos .op span{padding:13px 14px;font-size:14.5px;height:100%}
+@media(max-width:380px){.opciones.dos{grid-template-columns:1fr}}
+.reto-dias{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important}
+.reto .post-cab .plazas{margin-bottom:18px}
+.reto-objetivo .op{letter-spacing:0;text-transform:none;font-size:14.5px;font-weight:700;color:var(--marfil)}
+/* el icono del botón, en blanco sobre el magenta */
+.reto-hecho .btn-grad svg{color:#fff}
+.reto-hecho .btn-grad svg use{stroke:#fff}
