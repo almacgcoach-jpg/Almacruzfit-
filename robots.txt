@@ -1,8 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /aviso-legal.html
-Disallow: /privacidad.html
-Disallow: /cookies.html
 
 Sitemap: https://almacruzfit.es/sitemap.xml
 Disallow: /admin/
