@@ -18,3 +18,16 @@
     monta();
   });
 })();
+
+/* opiniones: la frase que el cliente ya tenía subrayada, arriba y en grande (copiada tal cual) */
+(function(){
+  document.querySelectorAll('.resena').forEach(function(r){
+    var s = r.querySelector('blockquote .subr');
+    if(!s) return;
+    var p = document.createElement('p');
+    p.className = 'destacada';
+    p.textContent = s.textContent.trim().replace(/[.,;:]+$/, '');
+    r.querySelector('blockquote').before(p);
+    r.classList.add('con-destacada');
+  });
+})();

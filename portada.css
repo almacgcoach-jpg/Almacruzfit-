@@ -54,3 +54,20 @@
 .hero .escena,.hero .escena .pila,.hero .escena .foto-disco{opacity:1!important;filter:none!important}
 .hero .escena{transform:none!important}
 .hero .escena .foto-disco{animation:none!important}
+
+/* 26-dic-2026 (elegido por Nelson) */
+/* 3. «Por dentro» en tonos de la marca: tarjetas oscuras y burbuja magenta suave, sin blanco ni verde */
+.pd-doc{background:#151019!important;color:var(--text-primary)!important;border:1px solid rgba(244,242,247,.1);box-shadow:none}
+.pd-doc h3{color:var(--text-primary)!important}
+.pd-sub,.pd-nota{color:var(--text-secondary)!important}
+.pd-ej{color:var(--accent-main)!important}
+.pd-tabla td{border-bottom-color:rgba(244,242,247,.12)!important}
+.pd-lista li::marker{color:var(--accent-main)}
+.pd-chat{background:#151019!important}
+.pd-tu{background:#221a2b!important;color:var(--text-primary)}
+.pd-alma{background:rgba(217,43,123,.16)!important;border:1px solid rgba(217,43,123,.38);color:var(--text-primary)}
+/* 4. opiniones: la frase del cliente que ya iba subrayada, arriba y en grande; el resto más discreto */
+.resena .destacada{font-family:var(--display);font-weight:800;font-size:clamp(24px,6.4vw,32px);line-height:1.08;margin:6px 0 12px;color:var(--text-primary);text-transform:uppercase}
+.resena .destacada::before{content:"«"}.resena .destacada::after{content:"»"}
+.resena.con-destacada blockquote{font-size:15px;color:var(--text-secondary)}
+.resena.con-destacada blockquote .subr{color:var(--text-secondary)!important;font-weight:inherit}

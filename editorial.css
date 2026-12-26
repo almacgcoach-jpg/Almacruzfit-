@@ -4,8 +4,8 @@
 
 /* ---------- 1. tokens ---------- */
 :root{
-  --bg-base:#09070C;      /* negro mate, matiz ciruela muy sutil */
-  --bg-surface:#14101A;   /* tarjetas planas */
+  --bg-base:#08050B;      /* negro mate, matiz ciruela muy sutil */
+  --bg-surface:#120C18;   /* tarjetas planas */
   --bg-elevated:#1D1726;  /* inputs, hover */
   --border-subtle:#2A2236;
   --text-primary:#F4F2F7;
@@ -341,3 +341,8 @@ h2 .grad,h3 .grad{color:#CFC7DA}
 .ed-txt-borde{paint-order:stroke;stroke:#14101A;stroke-width:5px;stroke-linejoin:round}
 /* el titular de la caja oscura dentro del artículo, en claro (antes salía oscuro sobre oscuro) */
 .post-cuerpo .articulo .cta-caja h3{color:#F4F2F7}
+
+/* 26-dic-2026: grano muy sutil y botón principal con algo de profundidad (sin neón) */
+html::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.btn-grad{box-shadow:0 10px 30px -12px rgba(217,43,123,.6)}
