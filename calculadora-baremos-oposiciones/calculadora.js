@@ -355,7 +355,7 @@
   }
   function leerUrl() {
     var p = new URLSearchParams(location.search);
-    if (B.cuerpos[p.get('cuerpo')]) est.cuerpo = p.get('cuerpo');
+    if (Object.prototype.hasOwnProperty.call(B.cuerpos, p.get('cuerpo'))) est.cuerpo = p.get('cuerpo');
     if (p.get('sexo') === 'M' || p.get('sexo') === 'H') est.sexo = p.get('sexo');
     var e = Number(p.get('edad'));
     if (e >= 0 && e <= 2) est.edad = e;

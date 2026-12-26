@@ -53,6 +53,7 @@
 
   /* ---------- pestañas genéricas (día real y vértices del triángulo) ---------- */
   function pestanas(lista, alCambiar){
+    if(!lista) return function(){};   /* el reto también usa data-dia, sin pestañas */
     var tabs = Array.prototype.slice.call(lista.querySelectorAll('[role=tab]'));
     function elige(t, foco){
       tabs.forEach(function(x){
@@ -100,7 +101,7 @@
     var justo = con.saveData || /(^|-)2g|3g/.test(con.effectiveType || '');
     if(justo || !('IntersectionObserver' in window)) return;
     var carga;
-    try { carga = new Function('u', 'return import(u)'); } catch(e){ return; }
+    carga = function(u){ return import(u); };
     var base = document.querySelector('script[src$="editorial.js"]');
     var url = new URL('editorial3d.js', base ? base.src : document.baseURI).href;
     var io = new IntersectionObserver(function(e){

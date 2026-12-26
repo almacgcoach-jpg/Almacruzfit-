@@ -125,6 +125,35 @@ function abreWhatsapp(mensaje){
   return url;  /* si el navegador bloquea la ventana, el aviso enseña un botón para abrirlo a mano */
 }
 
+/* WhatsApp con mensaje según la página */
+/* Los enlaces a WhatsApp sin texto (pie, cabecera, botones de contacto) o con el saludo genérico
+   salen con un mensaje que dice desde dónde escribe la persona, para que Alma lo sepa sin preguntar. */
+(function(){
+  var GENERICO = 'Hola Alma, quiero información';
+  var ruta = location.pathname.replace(/\/index\.html$/, '/');
+  var h1 = document.querySelector('h1');
+  var titulo = '';
+  if(h1){ var c = h1.cloneNode(true); c.querySelectorAll('br').forEach(function(b){ b.replaceWith(' '); }); titulo = c.textContent.replace(/\s+/g, ' ').trim(); }
+  var msg;
+  if(/\/blog\/$/.test(ruta)) msg = 'Hola Alma, vengo de tu blog y quiero información.';
+  else if(/\/blog\/[^\/]+$/.test(ruta) && titulo) msg = 'Hola Alma, he leído tu artículo «' + titulo + '» y quiero información.';
+  else if(/\/reto\/dia-(\d)/.test(ruta)) msg = 'Hola Alma, estoy con el reto de 7 días (día ' + ruta.match(/\/reto\/dia-(\d)/)[1] + ') y tengo una duda.';
+  else if(/\/reto\/$/.test(ruta)) msg = 'Hola Alma, quiero información sobre el reto gratis de 7 días.';
+  else if(/\/calculadora-baremos-oposiciones\//.test(ruta)) msg = 'Hola Alma, preparo oposiciones y vengo de tu calculadora de baremos. Quiero información.';
+  else if(/\/guia\//.test(ruta)) msg = 'Hola Alma, he leído la guía de la proteína y quiero información.';
+  else if(/quien-soy/.test(ruta)) msg = 'Hola Alma, he leído tu historia en la web y quiero información.';
+  else if(/empezar/.test(ruta)) msg = 'Hola Alma, quiero solicitar una plaza. ¿Me cuentas cómo funciona?';
+  else if(/(aviso-legal|privacidad|cookies)/.test(ruta)) msg = 'Hola Alma, tengo una consulta.';
+  else msg = 'Hola Alma, he visto tu web y quiero información.';
+  document.querySelectorAll('a[href^="https://wa.me/' + WHATSAPP + '"]').forEach(function(a){
+    if(a.hasAttribute('data-wa-test')) return;   /* el test pone su propio mensaje con el resultado */
+    var t = '';
+    try { t = new URL(a.href).searchParams.get('text') || ''; } catch(e){ return; }
+    if(t && t !== GENERICO) return;               /* ya tiene un mensaje propio */
+    a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
+  });
+})();
+
 /* sin base de datos (modo demo) nadie recibe el correo de la guía: no se pide ni se ofrecen correos */
 (function(){
   if(!window.AC || !AC.datos || AC.datos.real) return;
@@ -796,7 +825,7 @@ function guardaSolicitud(f, d){
   var caja = document.querySelector('.logo3d');
   if(!caja || !('IntersectionObserver' in window)) return;
   var carga;
-  try { carga = new Function('u', 'return import(u)'); } catch(e){ return; }
+  carga = function(u){ return import(u); };
   var io = new IntersectionObserver(function(e){
     if(!e[0].isIntersecting) return;
     io.disconnect();
