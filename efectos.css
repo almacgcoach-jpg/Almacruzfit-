@@ -97,5 +97,3 @@ html.js .rev:not(.visto){filter:none!important}
   .foco-frase{justify-content:center;gap:3vh}
   .foco-frase span{width:max-content;font-size:min(19vw,15vh);line-height:.9;letter-spacing:0}
 }
-/* menú abierto en móvil: si no cabe, se desplaza y los botones de abajo nunca quedan cortados */
-.panel{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
