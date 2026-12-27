@@ -85,3 +85,6 @@
   html.js .pd-chat:not(.visto) .pd-msg{opacity:0;transform:translateY(10px)}
   .pd-chat .pd-alma{transition-delay:.45s}
 }
+/* 27-dic-2026: frase y cifras más legibles */
+.remate p{letter-spacing:-.004em!important;word-spacing:.06em;text-wrap:pretty}
+.tira span{color:#c9bfd6!important;font-size:12px!important;letter-spacing:.12em!important;line-height:1.35}

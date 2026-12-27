@@ -97,3 +97,8 @@ html.js .rev:not(.visto){filter:none!important}
   .foco-frase{justify-content:center;gap:3vh}
   .foco-frase span{width:max-content;font-size:min(19vw,15vh);line-height:.9;letter-spacing:0}
 }
+/* 27-dic-2026: el subrayado se quedaba al 75 %: con non-scaling-stroke el pathLength no manda y el trazo
+   estirado mide más de 1. Se usa un guion más largo que cualquier trazo. */
+.trazo path{stroke-dasharray:4;stroke-dashoffset:4;transition:stroke-dashoffset 2.2s cubic-bezier(.65,0,.35,1) .25s}
+.trazo.dibujado path{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.trazo path{transition:none;stroke-dashoffset:0}}
