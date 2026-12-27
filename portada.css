@@ -147,3 +147,14 @@
 #recursos{padding-bottom:clamp(40px,7vw,72px)!important}
 #candidatura .pre .pre-item b{color:#D92B7B!important;-webkit-text-fill-color:#D92B7B!important;background:none!important}
 .c-calma{font-weight:500!important;color:#c9bfd6!important;font-size:13.5px!important}
+/* 27-dic-2026: opiniones del mismo alto, «Leer entera» y flechas iguales */
+.resenas{align-items:start}
+.resenas .resena.corta blockquote{flex:none!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;overflow:hidden;min-height:calc(5 * 1.55em);margin-bottom:6px}
+.resenas .resena.abierta blockquote{display:block;-webkit-line-clamp:unset;overflow:visible}
+.resenas .resena.cabe blockquote{margin-bottom:28px}
+.leer-entera{align-self:flex-start;background:none;border:0;padding:4px 0;margin:0 0 16px;color:#ff8fc0;font:600 14px/1.2 var(--body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.flecha-ant svg{transform:scaleX(-1)}
+.carrusel-nav button svg,[aria-label="Foto anterior"] svg,[aria-label="Foto siguiente"] svg{display:block;margin:auto}
+/* tarjeta tras opiniones: frase con aire y botón a todo el ancho en móvil */
+.puente p{word-spacing:.08em;letter-spacing:0!important}
+@media (max-width:640px){.puente .btn{width:100%;justify-content:center}}

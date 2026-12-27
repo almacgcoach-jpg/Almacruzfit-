@@ -7,9 +7,10 @@
   function suave(t){ t = limita(t, 0, 1); return t * t * (3 - 2 * t); }
 
   /* ---------- magenta solo en la acción principal ---------- */
-  var principal = /solicitar|enviar|descargar|siguiente/i;
+  var principal = /solicitar|enviar|descargar|siguiente|empiezo|me toca|cu[eé]ntame tu caso|aprobar las f[ií]sicas/i;
   document.querySelectorAll('.btn-grad').forEach(function(b){
-    if(!principal.test(b.textContent) && !b.closest('.plan.destacado')) b.classList.add('btn-sec');
+    var meta = /#candidatura$|#solicitar$|empezar\.html$/.test(b.getAttribute('href') || '') || b.hasAttribute('data-wa-send');
+    if(!meta && !principal.test(b.textContent) && !b.closest('.plan.destacado')) b.classList.add('btn-sec');
   });
 
   /* ---------- subrayado que se dibuja ---------- */

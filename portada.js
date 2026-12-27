@@ -91,3 +91,20 @@
   addEventListener('scroll', function(){ if(!pend){ pend = true; requestAnimationFrame(pinta); } }, {passive: true});
   pinta();
 })();
+
+/* 27-dic-2026: opiniones del mismo alto; las largas se leen enteras al tocar «Leer entera» (el texto completo sigue en la página) */
+(function(){
+  document.querySelectorAll('.resenas .resena').forEach(function(r){
+    var q = r.querySelector('blockquote'); if(!q) return;
+    r.classList.add('corta');
+    if(q.scrollHeight <= q.clientHeight + 4){ r.classList.add('cabe'); return; }
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'leer-entera'; b.textContent = 'Leer entera'; b.setAttribute('aria-expanded', 'false');
+    q.after(b);
+    b.addEventListener('click', function(){
+      var abre = !r.classList.contains('abierta');
+      r.classList.toggle('abierta', abre);
+      b.textContent = abre ? 'Leer menos' : 'Leer entera'; b.setAttribute('aria-expanded', abre ? 'true' : 'false');
+    });
+  });
+})();

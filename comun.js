@@ -859,7 +859,7 @@ function carrusel(caja, plano){
     nav.setAttribute('aria-label', 'Opiniones');
     nav.innerHTML = tarjetas.map(function(_, i){ return '<button type="button" aria-label="Opinión ' + (i + 1) + ' de ' + tarjetas.length + '"></button>'; }).join('');
   } else {
-    nav.innerHTML = '<button type="button" aria-label="Foto anterior">←</button><span class="carrusel-cuenta" aria-live="polite">Foto 1 de ' + tarjetas.length + '</span><button type="button" aria-label="Foto siguiente">→</button>';
+    nav.innerHTML = '<button type="button" aria-label="Foto anterior" class="flecha-ant"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span class="carrusel-cuenta" aria-live="polite">Foto 1 de ' + tarjetas.length + '</span><button type="button" aria-label="Foto siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>';
   }
   caja.parentNode.insertBefore(nav, caja.nextSibling);
   var cuenta = nav.querySelector('.carrusel-cuenta');
