@@ -1040,3 +1040,96 @@ function carrusel(caja, plano){
     pinta();
   });
 })();
+
+/* calculadora de calorías y déficit (artículo calcular-calorias-deficit-calorico): Mifflin-St Jeor x actividad */
+(function(){
+  document.querySelectorAll('[data-calc-calorias]').forEach(function(c){
+    var f = c.querySelector('form'), vacio = c.querySelector('.calc-vacio'), lleno = c.querySelector('.calc-lleno');
+    var wa = c.querySelector('.calc-wa');
+    function r(k){ return c.querySelector('[data-r="' + k + '"]'); }
+    function num(v){ return parseFloat(String(v).replace(',', '.')); }
+    function red(x){ return Math.round(x / 10) * 10; }
+    function pinta(){
+      var escrito = ['edad', 'peso', 'altura'].every(function(k){ return String(f[k].value).trim() !== ''; });
+      var sexo = (f.querySelector('input[name="sexo"]:checked') || {}).value || 'm';
+      var edad = escrito ? num(f.edad.value) : 35, peso = escrito ? num(f.peso.value) : (sexo === 'h' ? 80 : 65);
+      var alt = escrito ? num(f.altura.value) : (sexo === 'h' ? 178 : 165), act = num(f.act.value) || 1.375;
+      if(!(edad >= 16 && edad <= 90 && peso >= 35 && peso <= 250 && alt >= 130 && alt <= 220)){
+        vacio.textContent = 'Revisa los datos: edad entre 16 y 90, peso entre 35 y 250 kg y altura entre 130 y 220 cm.';
+        vacio.hidden = false; lleno.hidden = true; return;
+      }
+      var basal = 10 * peso + 6.25 * alt - 5 * edad + (sexo === 'h' ? 5 : -161);
+      var mant = basal * act, a = red(mant * 0.8), b = red(mant * 0.9);
+      r('deficit').textContent = a.toLocaleString('es-ES') + '–' + b.toLocaleString('es-ES');
+      r('mant').textContent = red(mant).toLocaleString('es-ES');
+      r('titulo').textContent = escrito ? 'Para perder grasa, al día' : 'Ejemplo · ' + (sexo === 'h' ? 'hombre' : 'mujer') + ', 35 años, ' + peso + ' kg';
+      var semana = (peso * 0.005).toFixed(1).replace('.', ',') + '–' + (peso * 0.01).toFixed(1).replace('.', ',');
+      r('ejemplo').textContent = 'Empieza por la cifra alta. Un buen ritmo es perder ' + semana + ' kg a la semana (media de varias mañanas). Si en tres semanas no baja, quita 100-200 kcal o suma pasos.';
+      wa.hidden = !escrito;
+      var msg = 'Hola Alma, he usado tu calculadora de calorías: ' + edad + ' años, ' + peso + ' kg, ' + alt + ' cm. Me sale un mantenimiento de unas ' + red(mant) + ' kcal y un déficit de ' + a + '-' + b + ' kcal. ¿Me ayudas a montarlo con mi caso?';
+      var n = (typeof WHATSAPP !== 'undefined') ? WHATSAPP : '34658937953';
+      wa.href = 'https://wa.me/' + n + '?text=' + encodeURIComponent(msg);
+      vacio.hidden = true; lleno.hidden = false;
+    }
+    f.addEventListener('input', pinta);
+    f.addEventListener('change', pinta);
+    pinta();
+  });
+})();
+
+/* ¿serías apto? Policía Local Andalucía, Decreto 8/2026 (marcas únicas por sexo, categoría Policía) */
+(function(){
+  var MARCAS = {
+    h: {v50: 8.5, tren: 8, salto: 44, agil: 11.6, r1000: 230, nat: 29},
+    m: {v50: 9.5, tren: 5.25, salto: 33, agil: 12.7, r1000: 280, nat: 35}
+  };
+  var NOMBRE = {v50: '50 m', tren: '', salto: 'Salto vertical', agil: 'Agilidad', r1000: '1.000 m', nat: 'Natación 25 m'};
+  var MENOS = {v50: true, agil: true, r1000: true, nat: true};   // menos es mejor
+  function seg(t){
+    t = String(t).trim().replace(',', '.');
+    if(!t) return NaN;
+    if(t.indexOf(':') > -1){ var p = t.split(':'); return parseInt(p[0], 10) * 60 + parseFloat(p[1] || 0); }
+    if(t.indexOf("'") > -1){ var q = t.split("'"); return parseInt(q[0], 10) * 60 + parseFloat(q[1] || 0); }
+    var x = parseFloat(t); return x < 10 ? x * 60 : x;      // «3.5» se lee como minutos; «215» como segundos
+  }
+  var sexoAct = 'h';
+  function mmss(s){ s = Math.round(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function fmt(k, v){
+    if(k === 'r1000') return mmss(v);
+    if(k === 'salto') return Math.round(v) + ' cm';
+    if(k === 'tren') return sexoAct === 'm' ? String(v).replace('.', ',') + ' m' : String(v);
+    return String(Math.round(v * 100) / 100).replace('.', ',') + ' s';
+  }
+  document.querySelectorAll('[data-calc-apto-pl]').forEach(function(c){
+    var f = c.querySelector('form'), lista = c.querySelector('[data-r="lista"]'), res = c.querySelector('[data-r="resumen"]');
+    var wa = c.querySelector('.calc-wa'), tl = c.querySelector('[data-r="tren-label"]');
+    function pinta(){
+      var sexo = (f.querySelector('input[name="sexo"]:checked') || {}).value || 'h', M = MARCAS[sexo]; sexoAct = sexo;
+      tl.textContent = sexo === 'h' ? 'Dominadas' : 'Balón 3 kg (m)';
+      NOMBRE.tren = sexo === 'h' ? 'Dominadas' : 'Lanzamiento de balón';
+      var filas = [], no = [], si = 0, total = 0;
+      Object.keys(M).forEach(function(k){
+        var raw = f[k].value;
+        if(String(raw).trim() === '') return;
+        var v = k === 'r1000' ? seg(raw) : parseFloat(String(raw).replace(',', '.'));
+        if(isNaN(v)) return;
+        total++;
+        var ok = MENOS[k] ? v <= M[k] : v >= M[k];
+        var dif = Math.abs(v - M[k]);
+        var txt = ok ? 'apto' : 'te falta ' + (k === 'r1000' ? Math.round(dif) + ' s' : k === 'salto' ? Math.round(dif) + ' cm' : k === 'tren' ? (sexo === 'h' ? Math.ceil(dif) + ' rep.' : (Math.round(dif * 100) / 100).toString().replace('.', ',') + ' m') : (Math.round(dif * 100) / 100).toString().replace('.', ',') + ' s');
+        if(ok) si++; else no.push(NOMBRE[k] + ' (' + txt + ')');
+        filas.push('<li class="' + (ok ? 'si' : 'no') + '"><span>' + NOMBRE[k] + '</span><b>' + fmt(k, v) + '</b><em>' + (ok ? '✓ apto' : '✗ ' + txt) + '</em><small>mín. ' + fmt(k, M[k]) + '</small></li>');
+      });
+      lista.innerHTML = filas.join('');
+      if(!total){ res.textContent = 'Escribe tus marcas de hoy y te digo en cuáles llegas y cuánto te falta en el resto.'; wa.hidden = true; return; }
+      res.textContent = no.length ? 'Llegas en ' + si + ' de ' + total + '. Lo primero que trabajaría: ' + no[0].split(' (')[0].toLowerCase() + '.' : 'Llegas en las ' + total + ' que has puesto. Ahora toca tener margen para el día del examen.';
+      wa.hidden = false;
+      var msg = 'Hola Alma, preparo Policía Local en Andalucía. He usado tu comprobación: llego en ' + si + ' de ' + total + ' pruebas' + (no.length ? '. Me falta: ' + no.join(', ') : '') + '. ¿Me ayudas a prepararlo?';
+      var n = (typeof WHATSAPP !== 'undefined') ? WHATSAPP : '34658937953';
+      wa.href = 'https://wa.me/' + n + '?text=' + encodeURIComponent(msg);
+    }
+    f.addEventListener('input', pinta);
+    f.addEventListener('change', pinta);
+    pinta();
+  });
+})();
