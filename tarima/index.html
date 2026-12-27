@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://pdzfmivspudcsehmfwbk.supabase.co; font-src 'self'; media-src 'self' https://pdzfmivspudcsehmfwbk.supabase.co; connect-src 'self' https://pdzfmivspudcsehmfwbk.supabase.co; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Tarima · Alma Cruz</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08050B">
+<link rel="icon" href="tarima.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fuentes.css">
+<link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="tarima.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-hoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-cli" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></symbol>
+  <symbol id="i-eur" viewBox="0 0 24 24"><path d="M18 6.5A7 7 0 1 0 18 17.5"/><path d="M4 10h9M4 14h9"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11H7l-3 3z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.4-1.6-1-2-2l1-1-1-2z"/></symbol>
+  <symbol id="i-med" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 10L6 3h4l2 4 2-4h4l-2.5 7"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-fl" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-tarima" viewBox="0 0 24 24"><path d="M9 4h6v16H9z"/><path d="M2 11h7v9H2z"/><path d="M15 8h7v12h-7z"/></symbol>
+</svg>
+
+<div class="demo" id="aviso-demo" hidden>
+  <b>Modo demo.</b> Aún no está conectada a la base de datos: lo que hagas se guarda solo en este navegador y empieza vacía.
+</div>
+
+<!-- ---------- entrar ---------- -->
+<main class="entrar" id="vista-entrar" hidden>
+  <form class="caja-entrar" id="f-correo" novalidate hidden>
+    <svg class="podio" width="44" height="44" aria-hidden="true"><use href="#i-tarima"/></svg>
+    <h1>La Tarima</h1>
+    <p class="sub" id="entrar-sub">Escribe tu correo y te mando un código para entrar. Sin contraseñas.</p>
+    <label for="e-correo">Correo</label>
+    <input id="e-correo" type="email" autocomplete="email" inputmode="email" required>
+    <button class="btn btn-grad" type="submit">Enviarme el código</button>
+    <button class="enlace" type="button" data-ir="f-entrar">Prefiero entrar con contraseña</button>
+    <p class="msg" id="correo-msg" role="status"></p>
+  </form>
+
+  <form class="caja-entrar" id="f-codigo" novalidate hidden>
+    <svg class="podio" width="44" height="44" aria-hidden="true"><use href="#i-tarima"/></svg>
+    <h1>Mira tu correo</h1>
+    <p class="sub">Te he mandado un código de 6 cifras a <b id="codigo-a"></b>.</p>
+    <div class="otp" id="otp">
+      <input id="otp-real" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="\d{6}" aria-label="Código de 6 cifras">
+      <div class="otp-casillas" aria-hidden="true">
+        <span></span><span></span><span></span><i></i><span></span><span></span><span></span>
+      </div>
+    </div>
+    <button class="btn btn-grad" type="submit">Entrar</button>
+    <button class="enlace" type="button" data-ir="f-correo">Cambiar de correo o reenviar</button>
+    <p class="msg" id="codigo-msg" role="status"></p>
+  </form>
+
+  <form class="caja-entrar" id="f-entrar" novalidate>
+    <svg class="podio" width="44" height="44" aria-hidden="true"><use href="#i-tarima"/></svg>
+    <h1>La Tarima</h1>
+    <p class="sub">Entra con tu correo y tu contraseña. Solo puede entrar Alma.</p>
+    <label for="c-correo">Correo</label>
+    <input id="c-correo" type="email" autocomplete="username" required>
+    <label for="e-clave">Contraseña</label>
+    <input id="e-clave" type="password" autocomplete="current-password" required>
+    <button class="btn btn-grad" type="submit">Entrar</button>
+    <button class="enlace" type="button" id="b-olvide">He olvidado la contraseña</button>
+    <p class="msg" id="entrar-msg" role="status"></p>
+  </form>
+
+  <form class="caja-entrar" id="f-nueva" novalidate hidden>
+    <svg class="podio" width="44" height="44" aria-hidden="true"><use href="#i-tarima"/></svg>
+    <h1>Nueva contraseña</h1>
+    <p class="sub">Elige una contraseña de al menos 8 caracteres.</p>
+    <label for="n-clave">Contraseña nueva</label>
+    <input id="n-clave" type="password" autocomplete="new-password" minlength="8" required>
+    <button class="btn btn-grad" type="submit">Guardar contraseña</button>
+    <p class="msg" id="nueva-msg" role="status"></p>
+  </form>
+</main>
+
+<!-- ---------- La Tarima ---------- -->
+<div class="app tm" id="vista-panel" hidden>
+  <header class="tm-barra">
+    <div class="marca"><svg width="24" height="24" aria-hidden="true"><use href="#i-tarima"/></svg><b>LA TARIMA</b><span>Alma Cruz</span></div>
+    <div class="tm-acc">
+      <button class="btn-icono" type="button" id="abrir-buscar" aria-label="Buscar"><svg><use href="#i-bus"/></svg><kbd>Ctrl K</kbd></button>
+      <a class="btn-icono" href="../" target="_blank" rel="noopener">Ver web</a>
+      <button class="btn-icono" id="b-salir" type="button">Salir</button>
+    </div>
+  </header>
+
+  <nav class="pestanas tm-menu" aria-label="Secciones">
+    <button type="button" data-tab="hoy" aria-selected="true"><svg><use href="#i-hoy"/></svg><span>Hoy</span><i class="globo" id="g-hoy" hidden></i></button>
+    <button type="button" data-tab="solicitudes" aria-selected="false"><svg><use href="#i-sol"/></svg><span>Solicitudes</span><i class="globo" id="n-nuevas" hidden></i></button>
+    <button type="button" data-tab="clientes" aria-selected="false"><svg><use href="#i-cli"/></svg><span>Clientes</span></button>
+    <button type="button" data-tab="cobros" aria-selected="false"><svg><use href="#i-eur"/></svg><span>Cobros</span></button>
+    <button type="button" data-tab="mensajes" aria-selected="false"><svg><use href="#i-msg"/></svg><span>Mensajes</span></button>
+    <button type="button" data-tab="web" aria-selected="false"><svg><use href="#i-web"/></svg><span>Mi web</span><i class="globo" id="g-web" hidden></i></button>
+  </nav>
+
+  <section class="tab" id="tab-hoy"><div id="hoy"></div></section>
+
+  <!-- solicitudes (las pinta panel-web.js) -->
+  <section class="tab" id="tab-solicitudes" hidden>
+    <div class="cabeza">
+      <div><h2>Solicitudes</h2><p class="sub">Todo lo que llega desde los formularios de la web.</p></div>
+      <button class="btn btn-linea btn-peq" id="b-csv" type="button">Descargar en Excel (CSV)</button>
+    </div>
+    <div class="filtros">
+      <div class="chips" id="chips-estado" role="group" aria-label="Filtrar por estado"></div>
+      <div class="filtros-2">
+        <select id="f-tipo" aria-label="Tipo">
+          <option value="">Todas</option>
+          <option value="plaza">Solicitudes de plaza</option>
+          <option value="guia">Guía de proteína</option>
+          <option value="reto">Reto 7 días</option>
+        </select>
+        <input id="f-buscar" type="search" placeholder="Buscar por nombre, correo o teléfono" aria-label="Buscar">
+      </div>
+    </div>
+    <div class="lista" id="lista-solicitudes" aria-live="polite"></div>
+  </section>
+
+  <section class="tab" id="tab-clientes" hidden><div id="clientes"></div></section>
+  <section class="tab" id="tab-cobros" hidden><div id="cobros"></div></section>
+  <section class="tab" id="tab-mensajes" hidden><div id="mensajes"></div></section>
+
+  <section class="tab" id="tab-web" hidden>
+    <div class="tm-cabeza"><h1>Mi web</h1><p>Avisos, textos, fotos, testimonios y visitas de almacruzfit.es.</p></div>
+    <div class="tm-chips" id="web-sub" role="group" aria-label="Partes de Mi web">
+      <button class="tm-chip" type="button" data-sub="avisos" aria-pressed="true">Avisos</button>
+      <button class="tm-chip" type="button" data-sub="textos" aria-pressed="false">Textos y fotos</button>
+      <button class="tm-chip" type="button" data-sub="testimonios" aria-pressed="false">Testimonios</button>
+      <button class="tm-chip" type="button" data-sub="estadisticas" aria-pressed="false">Visitas</button>
+    </div>
+    <div class="web-parte" id="web-avisos"></div>
+    <div class="web-parte" id="web-textos" hidden><p class="sub">Lo que dejes vacío vuelve al texto original.</p><div id="campos-web"></div></div>
+    <div class="web-parte" id="web-testimonios" hidden>
+      <div class="cabeza"><p class="sub">Salen en la web en este orden. Pide siempre permiso a la persona antes de publicar su foto.</p>
+      <button class="btn btn-grad btn-peq" id="b-anadir-testi" type="button">Añadir testimonio</button></div>
+      <div class="lista" id="lista-testis"></div>
+    </div>
+    <div class="web-parte" id="web-estadisticas" hidden><div id="estadisticas"></div></div>
+  </section>
+
+  <div class="guardar-barra" id="barra-guardar" hidden>
+    <span>Tienes cambios sin guardar</span>
+    <button class="btn btn-linea btn-peq" id="b-descartar" type="button">Descartar</button>
+    <button class="btn btn-grad btn-peq" id="b-guardar" type="button">Guardar cambios</button>
+  </div>
+</div>
+
+<dialog id="hoja" class="tm hoja"><div id="hoja-cuerpo"></div></dialog>
+<dialog id="buscar" class="tm hoja hoja-buscar">
+  <div class="buscar-caja">
+    <svg aria-hidden="true"><use href="#i-bus"/></svg>
+    <input id="buscar-txt" type="search" placeholder="Nombre, etiqueta o teléfono" autocomplete="off" aria-label="Buscar">
+    <button class="btn-icono" type="button" data-cerrar aria-label="Cerrar"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <ul id="buscar-res" class="lista"></ul>
+</dialog>
+<div class="tm toast" id="toast" role="status" aria-live="polite"></div>
+<div class="tostada" id="tostada" role="status" aria-live="polite"></div>
+
+<script src="../config.js"></script>
+<script src="../datos.js"></script>
+<script src="../animos/animos-datos.js"></script>
+<script src="tarima-datos.js"></script>
+<script src="panel-web.js"></script>
+<script src="estadisticas.js"></script>
+<script src="tarima.js"></script>
+</body>
+</html>

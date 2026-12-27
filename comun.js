@@ -1343,3 +1343,15 @@ function carrusel(caja, plano){
     f.addEventListener('input', pinta); f.addEventListener('change', pinta); pinta();
   });
 })();
+
+/* aviso con fecha que Alma pone desde La Tarima (Mi web > Avisos). La base de datos solo deja ver el que está en fecha. */
+(function(){
+  if(!window.AC || !AC.datos || !AC.datos.real || !AC.datos.avisoWeb) return;
+  AC.datos.avisoWeb().then(function(a){
+    if(!a || !a.texto) return;
+    var d = document.createElement('div');
+    d.className = 'aviso-web'; d.setAttribute('role', 'status'); d.textContent = a.texto;
+    d.style.cssText = 'background:#D92B7B;color:#fff;font:700 14px/1.35 Manrope,system-ui,sans-serif;text-align:center;padding:9px 16px;position:relative;z-index:60';
+    document.body.insertBefore(d, document.body.firstChild);
+  }).catch(function(){});
+})();

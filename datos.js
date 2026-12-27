@@ -29,6 +29,13 @@
 
   var api = {
     real: real,
+    /* La Tarima usa la misma conexión (y la misma sesión) */
+    cliente: function(){ return listo; },
+    /* aviso con fecha de La Tarima: la base de datos solo devuelve el que está en fecha */
+    avisoWeb: function(){
+      if(!real) return Promise.resolve(null);
+      return sb(function(c){ return c.from('avisos_web').select('texto,creado').order('creado', {ascending: false}).limit(1).then(comprueba).then(function(l){ return l[0] || null; }); });
+    },
 
     /* contenido editable: { clave: valor } */
     contenido: function(){
