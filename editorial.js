@@ -94,11 +94,52 @@
       actual = i;
       nEl.textContent = PILARES[i].n; tEl.textContent = PILARES[i].txt;
       if(modelo) modelo.mira(i);
+      giro = GIROS[i]; pinta();
     });
+
+    /* triángulo de reserva (sin WebGL o mientras carga): también gira al bajar y con el dedo, en CSS */
+    var svg = caja.querySelector('.ed-tri-svg'), pista = caja.querySelector('.ed-pista');
+    var GIROS = [0, -32, 32], giro = 0, sx = 0, sy = 0, arr = null;
+    function pinta(){
+      if(!svg || tri.classList.contains('listo')) return;
+      svg.style.transform = 'perspective(700px) rotateX(' + sx.toFixed(1) + 'deg) rotateY(' + (giro + sy).toFixed(1) + 'deg)';
+    }
+    if(svg){
+      svg.style.transition = 'transform .55s cubic-bezier(.23,1,.32,1), opacity .5s';
+      if(quieto){ if(pista) pista.textContent = 'Toca un vértice para ver cada pilar.'; }
+      else {
+        var pend = false;
+        window.addEventListener('scroll', function(){
+          if(pend) return; pend = true;
+          requestAnimationFrame(function(){
+            pend = false;
+            var r = tri.getBoundingClientRect(), vh = window.innerHeight;
+            if(r.bottom < 0 || r.top > vh) return;
+            var k = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
+            sx = k * -16; sy = k * 20; pinta();
+          });
+        }, {passive: true});
+        tri.addEventListener('pointerdown', function(e){
+          if(tri.classList.contains('listo') || e.target.closest('[role=tab]')) return;
+          arr = {x: e.clientX, b: giro}; svg.style.transition = 'opacity .5s';
+        });
+        tri.addEventListener('pointermove', function(e){
+          if(!arr) return;
+          giro = Math.max(-45, Math.min(45, arr.b + (e.clientX - arr.x) / 3)); pinta();
+        });
+        var suelta = function(){
+          if(!arr) return; arr = null;
+          svg.style.transition = 'transform .55s cubic-bezier(.23,1,.32,1), opacity .5s';
+          var mejor = 0; GIROS.forEach(function(g, i){ if(Math.abs(g - giro) < Math.abs(GIROS[mejor] - giro)) mejor = i; });
+          elige(mejor);
+        };
+        tri.addEventListener('pointerup', suelta); tri.addEventListener('pointercancel', suelta);
+      }
+    }
 
     /* el 3D solo si el móvil va sobrado: sin ahorro de datos ni conexión lenta */
     var con = navigator.connection || {};
-    var justo = con.saveData || /(^|-)2g|3g/.test(con.effectiveType || '');
+    var justo = con.saveData || /(^|-)2g$/.test(con.effectiveType || '');   /* antes también 3g: en wifi lentas Android lo marca y el 3D no salía */
     if(justo || !('IntersectionObserver' in window)) return;
     var carga;
     carga = function(u){ return import(u); };
