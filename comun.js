@@ -1235,3 +1235,92 @@ function carrusel(caja, plano){
   if(b) b.addEventListener('click', function(){ requestAnimationFrame(ajusta); });
   window.addEventListener('resize', function(){ if(document.body.classList.contains('menu-abierto')) ajusta(); });
 })();
+
+/* ¿pasarías? genérico por cuerpo (data-calc-apto data-cuerpo="tropa"). Tropa y Marinería: BOE-A-2026-436, apéndice 4 */
+(function(){
+  var CUERPOS = {
+    tropa: {
+      nombre: 'Tropa y Marinería',
+      pruebas: [
+        {k: 'flex', n: 'Flexiones', menos: false, u: 'rep', h: 9, m: 5},
+        {k: 'plancha', n: 'Plancha', menos: false, u: 's', h: 40, m: 40},
+        {k: 'circ', n: 'Circuito', menos: true, u: 's', h: 15.4, m: 17.1},
+        {k: 'r2000', n: '2.000 m', menos: true, u: 'mmss', h: 714, m: 778}
+      ]
+    }
+  };
+  function seg(t){
+    t = String(t).trim().replace(',', '.').replace("'", ':');
+    if(!t) return NaN;
+    if(t.indexOf(':') > -1){ var p = t.split(':'); return parseInt(p[0], 10) * 60 + parseFloat(p[1] || 0); }
+    var x = parseFloat(t); return x < 30 ? x * 60 : x;
+  }
+  function mmss(s){ s = Math.round(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function fmt(p, v){
+    if(p.u === 'mmss') return mmss(v);
+    if(p.u === 'rep') return String(Math.round(v));
+    return String(Math.round(v * 10) / 10).replace('.', ',') + ' s';
+  }
+  document.querySelectorAll('[data-calc-apto]').forEach(function(c){
+    var C = CUERPOS[c.dataset.cuerpo]; if(!C) return;
+    var f = c.querySelector('form'), lista = c.querySelector('[data-r="lista"]'), res = c.querySelector('[data-r="resumen"]'), wa = c.querySelector('.calc-wa');
+    function pinta(){
+      var sexo = (f.querySelector('input[name="sexo"]:checked') || {}).value || 'h';
+      var filas = [], no = [], si = 0, total = 0;
+      C.pruebas.forEach(function(p){
+        var raw = f[p.k] && f[p.k].value; if(!raw || String(raw).trim() === '') return;
+        var v = p.u === 'mmss' ? seg(raw) : parseFloat(String(raw).replace(',', '.'));
+        if(isNaN(v)) return;
+        total++;
+        var M = p[sexo], ok = p.menos ? v <= M : v >= M, d = Math.abs(v - M);
+        var falta = p.u === 'rep' ? Math.ceil(d) + ' rep.' : p.u === 'mmss' ? Math.round(d) + ' s' : String(Math.round(d * 10) / 10).replace('.', ',') + ' s';
+        if(ok) si++; else no.push(p.n + ' (te falta ' + falta + ')');
+        filas.push('<li class="' + (ok ? 'si' : 'no') + '"><span>' + p.n + '</span><b>' + fmt(p, v) + '</b><em>' + (ok ? '✓ apto' : '✗ te falta ' + falta) + '</em><small>' + (p.menos ? 'máx. ' : 'mín. ') + fmt(p, M) + '</small></li>');
+      });
+      lista.innerHTML = filas.join('');
+      if(!total){ res.textContent = 'Escribe tus marcas de hoy y te digo en cuáles llegas y cuánto te falta en el resto.'; wa.hidden = true; return; }
+      res.textContent = no.length ? 'Llegas en ' + si + ' de ' + total + '. Lo primero que trabajaría: ' + no[0].split(' (')[0].toLowerCase() + '.' : 'Llegas en las ' + total + ' que has puesto. Ahora toca tener margen para el día del examen.';
+      wa.hidden = false;
+      var msg = 'Hola Alma, preparo ' + C.nombre + '. He usado tu comprobación: llego en ' + si + ' de ' + total + ' pruebas' + (no.length ? '. Me falta: ' + no.join(', ') : '') + '. ¿Me ayudas a prepararlo?';
+      var n = (typeof WHATSAPP !== 'undefined') ? WHATSAPP : '34658937953';
+      wa.href = 'https://wa.me/' + n + '?text=' + encodeURIComponent(msg);
+    }
+    f.addEventListener('input', pinta); f.addEventListener('change', pinta); pinta();
+  });
+})();
+
+/* calculadora de ritmo por vuelta para el 1.000 y el 2.000 (artículo como-bajar-tiempo-1000-2000-metros) */
+(function(){
+  function seg(t){
+    t = String(t).trim().replace(',', '.').replace("'", ':');
+    if(!t) return NaN;
+    if(t.indexOf(':') > -1){ var p = t.split(':'); return parseInt(p[0], 10) * 60 + parseFloat(p[1] || 0); }
+    var x = parseFloat(t); return x < 30 ? x * 60 : x;
+  }
+  function mmss(s){ s = Math.round(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  document.querySelectorAll('[data-calc-ritmo]').forEach(function(c){
+    var f = c.querySelector('form'), vacio = c.querySelector('.calc-vacio'), lleno = c.querySelector('.calc-lleno'), wa = c.querySelector('.calc-wa');
+    function r(k){ return c.querySelector('[data-r="' + k + '"]'); }
+    function pinta(){
+      var dist = parseInt((f.querySelector('input[name="dist"]:checked') || {}).value || '1000', 10);
+      var escrito = String(f.obj.value).trim() !== '';
+      var obj = escrito ? seg(f.obj.value) : (dist === 1000 ? 220 : 480);
+      if(!(obj > dist / 10 && obj < dist * 0.6)){ vacio.textContent = 'Escribe la marca en minutos y segundos, por ejemplo 3:40.'; vacio.hidden = false; lleno.hidden = true; return; }
+      var v = obj / dist * 400;
+      r('vuelta').textContent = mmss(v);
+      r('cien').textContent = (Math.round(obj / dist * 1000) / 10).toString().replace('.', ',') + ' s';
+      r('km').textContent = mmss(obj / dist * 1000);
+      r('titulo').textContent = escrito ? 'Ritmo por vuelta de 400 m' : 'Ejemplo · ' + (dist === 1000 ? '1.000 m en 3:40' : '2.000 m en 8:00');
+      var hoy = seg(f.hoy.value), txt = 'Son ' + String(dist / 400).replace('.', ',') + ' vueltas de pista' + (dist === 1000 ? ' (dos y media).' : '.');
+      if(!isNaN(hoy) && hoy > obj){ var d = hoy - obj; txt += ' Te faltan ' + Math.round(d) + ' s: unos ' + (Math.round(d / dist * 4000) / 10).toString().replace('.', ',') + ' s por vuelta.'; }
+      else if(!isNaN(hoy) && hoy <= obj) txt += ' Ya estás en esa marca: busca margen.';
+      r('ejemplo').textContent = txt;
+      wa.hidden = !escrito;
+      var msg = 'Hola Alma, quiero hacer el ' + (dist === 1000 ? '1.000' : '2.000') + ' en ' + mmss(obj) + (isNaN(hoy) ? '' : ' y ahora lo hago en ' + mmss(hoy)) + '. ¿Me ayudas a planificarlo?';
+      var n = (typeof WHATSAPP !== 'undefined') ? WHATSAPP : '34658937953';
+      wa.href = 'https://wa.me/' + n + '?text=' + encodeURIComponent(msg);
+      vacio.hidden = true; lleno.hidden = false;
+    }
+    f.addEventListener('input', pinta); f.addEventListener('change', pinta); pinta();
+  });
+})();

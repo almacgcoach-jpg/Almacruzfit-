@@ -34,7 +34,7 @@
 .migas{display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--humo);margin-bottom:22px}
 .migas a{color:var(--humo);text-decoration:none}
 .migas a:hover{color:var(--marfil)}
-.migas span{opacity:.6}
+.migas span{opacity:.85}
 .post-meta{display:flex;align-items:center;gap:12px;margin-top:26px;font-size:13.5px;color:var(--humo)}
 .post-meta img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,46,138,.45)}
 .post-meta b{color:var(--marfil)}
@@ -123,3 +123,5 @@
 .articulo table.envuelve td,.articulo table.envuelve th{white-space:normal}
 .calc-tres{align-items:end}
 .articulo .apto-lista{padding:0;margin-left:0}
+/* contraste de las calculadoras sobre fondo claro (Lighthouse 27-dic) */
+.post-cuerpo .calc label,.post-cuerpo .calc legend,.post-cuerpo .calc .eyebrow{color:#4A4256}
