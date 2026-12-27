@@ -1,3 +1,73 @@
+/* «Ver mejor» (27-dic-2026): letra más grande, más contraste y parar el movimiento.
+   Se recuerda solo en este navegador (localStorage 'ac-ver'); no sale de él. Va lo primero para que
+   los demás scripts, al preguntar por «reducir movimiento», ya vean la elección. */
+(function(){
+  var CL = 'ac-ver', est = {}, html = document.documentElement;
+  try { est = JSON.parse(localStorage.getItem(CL) || '{}') || {}; } catch(e){ est = {}; }
+  function aplica(){
+    html.classList.toggle('acc-letra', !!est.letra);
+    html.classList.toggle('acc-contraste', !!est.contraste);
+    html.classList.toggle('acc-quieto', !!est.quieto);
+  }
+  aplica();
+  if(est.quieto && window.matchMedia){
+    var mm = window.matchMedia.bind(window);
+    window.matchMedia = function(q){
+      if(/prefers-reduced-motion:\s*reduce/.test(q)){
+        var f = function(){};
+        return {matches: true, media: q, onchange: null, addListener: f, removeListener: f, addEventListener: f, removeEventListener: f, dispatchEvent: function(){ return false; }};
+      }
+      return mm(q);
+    };
+  }
+  function guarda(){ try { localStorage.setItem(CL, JSON.stringify(est)); } catch(e){} }
+  var OP = [['letra', 'Letra más grande'], ['contraste', 'Más contraste'], ['quieto', 'Parar el movimiento']];
+  var quietoAlAbrir = !!est.quieto, origen = null;
+  var hoja = document.createElement('div');
+  hoja.className = 'ver-hoja'; hoja.hidden = true;
+  hoja.setAttribute('role', 'dialog'); hoja.setAttribute('aria-labelledby', 'ver-tit');
+  hoja.innerHTML = '<p class="ver-tit" id="ver-tit">Ver mejor</p>' +
+    OP.map(function(o){ return '<button type="button" class="ver-op" data-ver="' + o[0] + '" aria-pressed="' + (est[o[0]] ? 'true' : 'false') + '"><span>' + o[1] + '</span><i aria-hidden="true"></i></button>'; }).join('') +
+    '<p class="ver-nota">Se recuerda en este móvil u ordenador.</p><button type="button" class="ver-listo">Listo</button>';
+  function cierra(){
+    if(hoja.hidden) return;
+    hoja.hidden = true;
+    if(!!est.quieto !== quietoAlAbrir){ location.reload(); return; }
+    if(origen && origen.focus) origen.focus();
+  }
+  function abre(btn){
+    origen = btn; quietoAlAbrir = !!est.quieto; hoja.hidden = false;
+    hoja.querySelector('.ver-op').focus();
+  }
+  hoja.addEventListener('click', function(e){
+    var b = e.target.closest('.ver-op');
+    if(b){ var k = b.getAttribute('data-ver'); est[k] = !est[k]; b.setAttribute('aria-pressed', est[k] ? 'true' : 'false'); aplica(); guarda(); return; }
+    if(e.target.closest('.ver-listo')) cierra();
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !hoja.hidden){ e.stopPropagation(); cierra(); } }, true);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-ver-abrir]');
+    if(b){ e.preventDefault(); hoja.hidden ? abre(b) : cierra(); return; }
+    if(!hoja.hidden && !hoja.contains(e.target)) cierra();
+  });
+  function boton(cls, texto){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = cls; b.setAttribute('data-ver-abrir', '');
+    b.setAttribute('aria-label', 'Ver mejor: letra, contraste y movimiento');
+    b.innerHTML = texto;
+    return b;
+  }
+  function monta(){
+    document.body.appendChild(hoja);
+    var top = document.querySelector('.panel-top');
+    if(top) top.insertBefore(boton('ver-abrir ver-abrir-menu', '<span aria-hidden="true">Aa</span> Ver mejor'), top.firstChild);
+    var legal = document.querySelector('.pie-legal');
+    if(legal) legal.appendChild(boton('ver-abrir ver-abrir-pie', 'Ver mejor'));
+    if(!top && !legal){ var pie = document.querySelector('footer') || document.querySelector('main') || document.body; var envol = document.createElement('p'); envol.className = 'ver-suelto'; envol.appendChild(boton('ver-abrir ver-abrir-pie', 'Ver mejor')); pie.appendChild(envol); }
+  }
+  if(document.body) monta(); else document.addEventListener('DOMContentLoaded', monta);
+})();
+
 /* Alma Cruz — comportamiento común a todas las páginas */
 document.documentElement.classList.add('js');
 
@@ -1150,4 +1220,18 @@ function carrusel(caja, plano){
   var h = document.querySelector('.hero .btn-grad.btn-xl');
   if(h) h.classList.add('brillo');
   if(h) h.addEventListener('animationend', function(){ h.classList.remove('brillo'); });
+})();
+
+/* 27-dic-2026: el menú cabe entero en el móvil también en páginas con más enlaces (blog, reto, calculadora).
+   «Inicio» sobra en el menú porque el logo de arriba ya lleva a la portada; si aun así no cabe, se aprieta. */
+(function(){
+  var pn = document.querySelector('.panel'); if(!pn) return;
+  [].forEach.call(pn.querySelectorAll('nav a'), function(a){ if(a.textContent.trim() === 'Inicio' && pn.querySelector('.panel-top a.marca')) a.hidden = true; });
+  function ajusta(){
+    pn.classList.remove('apretado');
+    if(pn.scrollHeight > pn.clientHeight + 2) pn.classList.add('apretado');
+  }
+  var b = document.getElementById('abrir-menu');
+  if(b) b.addEventListener('click', function(){ requestAnimationFrame(ajusta); });
+  window.addEventListener('resize', function(){ if(document.body.classList.contains('menu-abierto')) ajusta(); });
 })();
