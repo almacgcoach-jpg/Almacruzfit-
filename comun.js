@@ -298,15 +298,17 @@ document.querySelectorAll('form[data-pendiente]').forEach(function(f){
     if(f.elements.web && f.elements.web.value) return;  /* campo trampa: solo lo rellenan los robots */
     guardaSolicitud(f, d);
     /* la guía se descarga sin WhatsApp; solo se abre si la persona ha dejado su número */
+    /* la guía se descarga siempre y WhatsApp NO se abre solo (en Samsung se iba a WhatsApp y no bajaba el PDF):
+       si la persona ha dejado su número, queda un botón para escribir a Alma si quiere */
     var conWa = f.id !== 'f-iman' || !!(d.get('telefono') || '').toString().trim();
-    var urlWa = conWa ? abreWhatsapp(m) : '';
+    var urlWa = !conWa ? '' : f.id === 'f-iman' ? 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(m) : abreWhatsapp(m);
 
     var ok = f.querySelector('.ok');
     if(ok){
       ok.textContent = '';
       var pdf = f.id === 'f-iman' && ((window.AC && AC.contenido && AC.contenido.guia_pdf) || 'guia/los-reyes-de-la-proteina.pdf');
       var txt = document.createElement('p');
-      txt.textContent = f.id === 'f-reto' ? '¡Dentro! Te he abierto WhatsApp con el mensaje escrito: dale a enviar y guarda mi número (658 93 79 53) en tus contactos, o no te llegarán los mensajes del reto.' : pdf ? (urlWa ? '¡Listo! Aquí tienes tu guía. Y si me mandas el WhatsApp, te escribo yo.' : '¡Listo! Aquí tienes tu guía.') : 'Te he abierto WhatsApp con el mensaje escrito. Si no se ha abierto, pulsa el botón y dale a enviar.';
+      txt.textContent = f.id === 'f-reto' ? '¡Dentro! Te he abierto WhatsApp con el mensaje escrito: dale a enviar y guarda mi número (658 93 79 53) en tus contactos, o no te llegarán los mensajes del reto.' : pdf ? '¡Listo! Tu guía se está descargando. Si no ves la descarga, pulsa «Descargar el PDF».' : 'Te he abierto WhatsApp con el mensaje escrito. Si no se ha abierto, pulsa el botón y dale a enviar.';
       ok.appendChild(txt);
       var botones = document.createElement('div'); botones.className = 'ok-botones';
       if(pdf){
@@ -324,13 +326,13 @@ document.querySelectorAll('form[data-pendiente]').forEach(function(f){
           v.textContent = 'Leerla aquí en la web';
           botones.appendChild(v);
         }
-        /* sin WhatsApp de por medio, la descarga empieza sola al enviar */
-        if(!urlWa && propia){ try { d.click(); } catch(e){} }
+        /* la descarga empieza sola al enviar */
+        if(propia){ try { d.click(); } catch(e){} }
       }
       if(urlWa){
         var wa = document.createElement('a');
         wa.className = 'btn btn-line'; wa.href = urlWa; wa.target = '_blank'; wa.rel = 'noopener';
-        wa.textContent = 'Abrir WhatsApp';
+        wa.textContent = f.id === 'f-iman' ? 'Escribir a Alma por WhatsApp' : 'Abrir WhatsApp';
         botones.appendChild(wa);
       }
       ok.appendChild(botones);
