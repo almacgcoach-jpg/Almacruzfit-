@@ -91,3 +91,18 @@
 /* 27-dic-2026: mismo ancho para 01, 02, 03 y 04, así el texto de todos los pasos empieza en la misma línea */
 .paso{grid-template-columns:2.1em 1fr!important}
 .paso::before{font-variant-numeric:tabular-nums}
+/* 27-dic-2026 (Nelson «Ok»): tramo de cifras y números del método con movimiento */
+/* cifras: «Periódicas» pasa a «1 a 1», y menos hueco entre bloques */
+.remate .wrap{padding-block:clamp(30px,5vw,52px)!important}
+.tira .celda{padding:18px 10px!important}
+.tira b{color:var(--text-primary)}
+/* números del método: cada uno sube al llegar su tarjeta; una línea magenta los une y avanza al bajar */
+.pasos{position:relative}
+.pasos::before{content:"";position:absolute;left:var(--x,40px);top:12px;bottom:12px;width:2px;border-radius:2px;
+  background:var(--accent-main);transform-origin:top;transform:scaleY(var(--avance,1));opacity:.7;z-index:0}
+.paso{position:relative;z-index:1}
+@media (prefers-reduced-motion:no-preference){
+  html.js .pasos::before{transform:scaleY(var(--avance,0))}
+  .paso::before{display:inline-block;transition:transform .7s cubic-bezier(.34,1.4,.64,1) .18s,opacity .4s ease .18s}
+  html.js .paso.rev:not(.visto)::before{transform:translateY(.7em) scale(.8);opacity:0}
+}

@@ -56,3 +56,25 @@
   addEventListener('scroll', function(){ if(!pendiente){ pendiente = true; requestAnimationFrame(pinta); } }, {passive: true});
   pinta();
 })();
+
+/* 27-dic-2026: línea que une los pasos del método y avanza al bajar */
+(function(){
+  var p = document.querySelector('.pasos'); if(!p) return;
+  var pend = false;
+  function mide(){
+    var a = p.querySelector('.paso'); if(!a) return;
+    var cs = getComputedStyle(a), nb = getComputedStyle(a, '::before');
+    var x = a.getBoundingClientRect().left - p.getBoundingClientRect().left + parseFloat(cs.paddingLeft) + parseFloat(nb.fontSize) * .55;
+    p.style.setProperty('--x', x.toFixed(1) + 'px');
+  }
+  mide(); addEventListener('resize', mide);
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function pinta(){
+    pend = false;
+    var r = p.getBoundingClientRect(), vh = window.innerHeight;
+    var k = Math.max(0, Math.min(1, (vh * .75 - r.top) / r.height));
+    p.style.setProperty('--avance', k.toFixed(3));
+  }
+  addEventListener('scroll', function(){ if(!pend){ pend = true; requestAnimationFrame(pinta); } }, {passive: true});
+  pinta();
+})();
