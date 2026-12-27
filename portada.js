@@ -113,3 +113,21 @@
 (function(){
   document.querySelectorAll('.incluye-grid svg *').forEach(function(e){ e.setAttribute('pathLength', '100'); });
 })();
+
+/* ¿Qué quieres conseguir?: abre ejemplo, opinión y artículo de lo tuyo; «Cuéntame tu caso» deja el mensaje escrito con tu objetivo */
+(function(){
+  var m = document.querySelector('[data-metas]'); if(!m) return;
+  var bs = [].slice.call(m.querySelectorAll('.accesos button'));
+  bs.forEach(function(b){
+    b.addEventListener('click', function(){
+      var abre = b.getAttribute('aria-expanded') !== 'true';
+      bs.forEach(function(o){ o.setAttribute('aria-expanded', 'false'); document.getElementById(o.getAttribute('aria-controls')).hidden = true; });
+      if(abre){ b.setAttribute('aria-expanded', 'true'); document.getElementById(b.getAttribute('aria-controls')).hidden = false; }
+    });
+  });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-acceso]'); if(!a) return;
+    var chip = document.querySelector('[data-wa-builder] [data-obj="' + a.getAttribute('data-acceso') + '"]');
+    if(chip) chip.click();
+  });
+})();
