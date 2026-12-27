@@ -397,3 +397,24 @@ html::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
 .panel .panel-cta{min-height:46px;padding-block:10px}
 .panel .panel-pie .redes-menu{margin-top:0!important}
 .panel .nav-grupo{margin-top:14px!important}.panel .nav-grupo:first-of-type{margin-top:4px!important}
+
+/* 27-dic-2026: botones que responden al tocar (también en Android, sin «pasar por encima») */
+.btn{-webkit-tap-highlight-color:transparent}
+.btn-grad:not(.btn-sec){
+  background:radial-gradient(circle at var(--tx,50%) var(--ty,50%),rgba(255,255,255,var(--tl,0)) 0,rgba(255,255,255,0) 65%),
+             linear-gradient(120deg,#D92B7B 0%,#C4287A 45%,#8E2C8A 100%)!important;
+  color:#fff!important;transition:transform .18s cubic-bezier(.23,1,.32,1),box-shadow .2s,filter .2s}
+.btn-grad:not(.btn-sec):hover{filter:brightness(1.08)}
+.btn-grad:not(.btn-sec).toque{--tl:.32}
+.btn-grad:not(.btn-sec):active,.btn-grad:not(.btn-sec).toque{transform:scale(.97);box-shadow:0 4px 14px -8px rgba(217,43,123,.7)}
+.btn-line:active,.btn-line.toque,.btn-grad.btn-sec:active,.btn-grad.btn-sec.toque{background:#D92B7B!important;border-color:#D92B7B!important;color:#fff!important;transform:scale(.97)}
+@media (prefers-reduced-motion:no-preference){
+  .btn-grad.brillo{background:linear-gradient(110deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.38) 50%,rgba(255,255,255,0) 60%) no-repeat,
+             linear-gradient(120deg,#D92B7B 0%,#C4287A 45%,#8E2C8A 100%)!important;
+    background-size:250% 100%,100% 100%!important;animation:brilloBtn 1.3s cubic-bezier(.4,0,.2,1) .6s 1 both}
+  @keyframes brilloBtn{from{background-position:130% 0,0 0}to{background-position:-30% 0,0 0}}
+}
+@media (prefers-reduced-motion:reduce){.btn:active,.btn.toque{transform:none!important}}
+
+/* 27-dic-2026: tildes de mayúsculas sin chocar con la línea de arriba (Q de «QUE» con Ó de «MÓVIL») */
+h2{line-height:1.08!important}

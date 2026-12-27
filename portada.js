@@ -108,3 +108,8 @@
     });
   });
 })();
+
+/* 27-dic-2026: los iconos de «En los tres planes» se dibujan con su trazo (misma longitud para todos) */
+(function(){
+  document.querySelectorAll('.incluye-grid svg *').forEach(function(e){ e.setAttribute('pathLength', '100'); });
+})();

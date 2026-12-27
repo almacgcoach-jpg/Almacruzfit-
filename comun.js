@@ -1133,3 +1133,21 @@ function carrusel(caja, plano){
     pinta();
   });
 })();
+
+/* 27-dic-2026: el botón se aclara desde donde pones el dedo; brillo una sola vez en el botón principal de la portada */
+(function(){
+  function suelta(b){ setTimeout(function(){ b.classList.remove('toque'); }, 380); }
+  document.addEventListener('pointerdown', function(e){
+    var b = e.target.closest && e.target.closest('.btn'); if(!b) return;
+    var r = b.getBoundingClientRect();
+    b.style.setProperty('--tx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+    b.style.setProperty('--ty', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    b.classList.add('toque');
+  }, {passive: true});
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(t){
+    document.addEventListener(t, function(e){ var b = e.target.closest && e.target.closest('.btn.toque'); if(b) suelta(b); }, {passive: true});
+  });
+  var h = document.querySelector('.hero .btn-grad.btn-xl');
+  if(h) h.classList.add('brillo');
+  if(h) h.addEventListener('animationend', function(){ h.classList.remove('brillo'); });
+})();
