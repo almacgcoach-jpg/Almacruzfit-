@@ -242,3 +242,7 @@
 @media (prefers-reduced-motion:reduce){.meta-panel{animation:none}}
 @media (max-width:640px){.metas{order:5;min-width:0}}
 .meta-pag{font-weight:700}
+
+/* 27-dic noche (Alma): la foto de los bíceps en el círculo, más grande */
+.hero-miedo{gap:14px}
+.hero-miedo img{width:72px!important;height:72px!important;box-shadow:0 0 0 2px #D92B7B,0 0 0 5px rgba(217,43,123,.18)!important}
