@@ -128,3 +128,21 @@
 }
 .c-calma{margin-top:14px;font-weight:600;color:var(--text-primary,#f5f3f7);font-size:14px}
 .c-calma+.c-nota{margin-top:6px}
+/* 27-dic-2026: tarjetas de preinscripción como los números del método */
+.pre-item b{color:var(--accent-main)!important;-webkit-text-fill-color:currentColor;min-width:64px!important}
+@media (prefers-reduced-motion:no-preference){
+  .pre-item b{display:inline-block;transition:transform .7s cubic-bezier(.34,1.4,.64,1) .15s,opacity .4s ease .15s}
+  html.js .pre.rev:not(.visto) .pre-item b{transform:translateY(.6em) scale(.85);opacity:0}
+  .pre-item:nth-child(2) b{transition-delay:.27s}.pre-item:nth-child(3) b{transition-delay:.39s}
+}
+/* 27-dic-2026: recursos gratis: detalle debajo, flecha y el reto destacado */
+.rec-lista a{display:grid!important;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:14px;row-gap:3px;align-items:center;padding:15px 4px!important;transition:background .2s}
+.rec-lista a b{grid-column:1;line-height:1.3}
+.rec-lista a span{grid-column:1;white-space:normal!important}
+.rec-lista a::after{content:"";grid-column:2;grid-row:1/3;width:10px;height:10px;border-top:2px solid var(--accent-main);border-right:2px solid var(--accent-main);transform:rotate(45deg);margin-right:6px;transition:transform .2s}
+.rec-lista a:active{background:rgba(217,43,123,.08)}
+.rec-lista a:active::after,.rec-lista a:hover::after{transform:translateX(4px) rotate(45deg)}
+.rec-lista a.rec-destacado{background:rgba(217,43,123,.1);border-radius:12px;padding-inline:14px!important;margin-block:6px;border:1px solid rgba(217,43,123,.4)}
+.rec-lista a.rec-destacado span{color:#ff8fc0;font-weight:600}
+#recursos{padding-bottom:clamp(40px,7vw,72px)!important}
+#candidatura .pre .pre-item b{color:#D92B7B!important;-webkit-text-fill-color:#D92B7B!important;background:none!important}

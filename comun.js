@@ -7,6 +7,12 @@ document.documentElement.classList.add('js');
   var cerrar = document.getElementById('cerrar-menu');
   var panel = document.getElementById('menu');
   if(!abrir || !panel) return;
+  /* logo de Alma arriba del menú, copiado de la cabecera */
+  var marca = document.querySelector('.marca'), pt = panel.querySelector('.panel-top');
+  if(marca && pt && !pt.querySelector('.marca')){
+    var m = marca.cloneNode(true); m.removeAttribute('id'); m.setAttribute('tabindex', '-1'); m.setAttribute('aria-hidden', 'true');
+    pt.insertBefore(m, pt.firstChild);
+  }
   function estado(v){
     panel.classList.toggle('abierto', v);
     abrir.setAttribute('aria-expanded', v ? 'true' : 'false');
@@ -918,7 +924,7 @@ function carrusel(caja, plano){
     caja.className = 'redes ' + d[1];
     caja.setAttribute('aria-label', 'Redes sociales');
     /* en el pie va dentro de la primera columna; en el resto, justo después */
-    if(d[1] === 'redes-pie') ancla.appendChild(caja);
+    if(d[1] === 'redes-pie' || d[1] === 'redes-menu') ancla.appendChild(caja);
     else ancla.parentNode.insertBefore(caja, ancla.nextSibling);
     sitios.push(caja);
   });
@@ -989,7 +995,7 @@ function carrusel(caja, plano){
     es.forEach(function(e){ e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target); });
     barra.classList.toggle('oculta', vistos.size > 0);
   }, {threshold: 0.01, rootMargin: '0px 0px -70px 0px'});
-  document.querySelectorAll('main .btn-grad, main .franja-btn, .hero-cta, form, footer, .cta-botones').forEach(function(el){
+  document.querySelectorAll('main .btn-grad, main .franja-btn, .hero-cta, form, footer, .cta-botones, [data-wa-builder]').forEach(function(el){
     if(!el.closest('.movil') && !el.closest('.top') && !el.closest('.panel')) io.observe(el);
   });
 })();
