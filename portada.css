@@ -106,3 +106,25 @@
   .paso::before{display:inline-block;transition:transform .7s cubic-bezier(.34,1.4,.64,1) .18s,opacity .4s ease .18s}
   html.js .paso.rev:not(.visto)::before{transform:translateY(.7em) scale(.8);opacity:0}
 }
+
+/* 27-dic-2026: tabla PDF / app / Alma y frase de cero presión */
+.tabla-comp{width:100%;border-collapse:separate;border-spacing:0;margin-top:clamp(26px,4vw,40px);font-size:13.5px;line-height:1.35;table-layout:fixed}
+.tabla-comp th,.tabla-comp td{padding:12px 8px;border-bottom:1px solid var(--linea);text-align:center;vertical-align:middle}
+.tabla-comp thead th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#c9bfd6;font-weight:600;vertical-align:bottom}
+.tabla-comp tbody th{text-align:left;font-weight:600;color:var(--text-primary,#f5f3f7);width:38%}
+.tabla-comp td.no{color:#8f86a0}
+.tabla-comp td.med{color:#c9bfd6}
+.tabla-comp td.si{color:#fff;font-weight:700}
+.tabla-comp .alma{background:rgba(217,43,123,.14);color:#fff}
+.tabla-comp td.si{background:rgba(217,43,123,.14)}
+.tabla-comp thead th.alma{border-radius:12px 12px 0 0;color:#ff8fc0}
+.tabla-comp tbody tr:last-child td.si{border-radius:0 0 12px 12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:600px){
+  .tabla-comp{font-size:12.5px}
+  .tabla-comp thead th{font-size:9.5px;letter-spacing:.04em}
+  .tabla-comp tbody th{width:34%;font-size:12.5px}
+  .tabla-comp th,.tabla-comp td{padding:10px 5px}
+}
+.c-calma{margin-top:14px;font-weight:600;color:var(--text-primary,#f5f3f7);font-size:14px}
+.c-calma+.c-nota{margin-top:6px}

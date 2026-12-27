@@ -373,3 +373,10 @@ html::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opa
   .btn{transition:transform .38s cubic-bezier(.34,1.56,.64,1),background-position .6s cubic-bezier(.23,1,.32,1),box-shadow .2s,border-color .2s,color .2s}
   .btn:active{transform:scale(.95)!important;transition-duration:.08s}
 }
+
+/* 27-dic-2026: menú con «Solicitar plaza» arriba y dos bloques (Para ti / Gratis) */
+.panel .panel-cta{width:100%;justify-content:center;margin-bottom:14px}
+.panel .nav-grupo{margin:14px 0 2px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#a99fb5;font-weight:600}
+.panel .nav-grupo:first-child{margin-top:0}
+.panel nav a{font-size:clamp(21px,5.8vw,28px)!important;padding-block:6px!important}
+.panel .panel-pie{margin-top:18px}
