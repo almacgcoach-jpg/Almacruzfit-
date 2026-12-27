@@ -145,17 +145,17 @@ function abreWhatsapp(mensaje){
   var titulo = '';
   if(h1){ var c = h1.cloneNode(true); c.querySelectorAll('br').forEach(function(b){ b.replaceWith(' '); }); titulo = c.textContent.replace(/\s+/g, ' ').trim(); }
   var msg;
-  if(/\/blog\/$/.test(ruta)) msg = 'Hola Alma, vengo de tu blog y quiero información.';
-  else if(/\/blog\/[^\/]+$/.test(ruta) && titulo) msg = 'Hola Alma, he leído tu artículo «' + titulo + '» y quiero información.';
-  else if(/\/reto\/dia-(\d)/.test(ruta)) msg = 'Hola Alma, estoy con el reto de 7 días (día ' + ruta.match(/\/reto\/dia-(\d)/)[1] + ') y tengo una duda.';
-  else if(/\/reto\/$/.test(ruta)) msg = 'Hola Alma, quiero información sobre el reto gratis de 7 días.';
-  else if(/\/calculadora-baremos-oposiciones\//.test(ruta)) msg = 'Hola Alma, preparo oposiciones y vengo de tu calculadora de baremos. Quiero información.';
-  else if(/\/guia\//.test(ruta)) msg = 'Hola Alma, he leído la guía de la proteína y quiero información.';
-  else if(/recursos-gratis/.test(ruta)) msg = 'Hola Alma, vengo de tus recursos gratis de la web y quiero información.';
-  else if(/quien-soy/.test(ruta)) msg = 'Hola Alma, he leído tu historia en la web y quiero información.';
-  else if(/empezar/.test(ruta)) msg = 'Hola Alma, quiero solicitar una plaza. ¿Me cuentas cómo funciona?';
-  else if(/(aviso-legal|privacidad|cookies)/.test(ruta)) msg = 'Hola Alma, tengo una consulta.';
-  else msg = 'Hola Alma, he visto tu web y quiero información.';
+  if(/\/blog\/$/.test(ruta)) msg = 'Hola, Alma. Vengo de tu blog y me he visto en lo que cuentas. Te cuento mi caso: ';
+  else if(/\/blog\/[^\/]+$/.test(ruta) && titulo) msg = 'Hola, Alma. He leído tu artículo «' + titulo + '» y me he visto en lo que cuentas. Te cuento mi caso: ';
+  else if(/\/reto\/dia-(\d)/.test(ruta)) msg = 'Hola, Alma. Estoy con el reto de 7 días (día ' + ruta.match(/\/reto\/dia-(\d)/)[1] + ') y tengo una duda: ';
+  else if(/\/reto\/$/.test(ruta)) msg = 'Hola, Alma. Tengo una pregunta sobre el reto gratis de 7 días: ';
+  else if(/\/calculadora-baremos-oposiciones\//.test(ruta)) msg = 'Hola, Alma. Preparo oposiciones y vengo de tu calculadora de baremos. Te cuento mi caso: ';
+  else if(/\/guia\//.test(ruta)) msg = 'Hola, Alma. He leído tu guía de la proteína y me he visto en lo que cuentas. Te cuento mi caso: ';
+  else if(/recursos-gratis/.test(ruta)) msg = 'Hola, Alma. Vengo de tus recursos gratis. Te cuento mi caso: ';
+  else if(/quien-soy/.test(ruta)) msg = 'Hola, Alma. He leído tu historia y me he visto en ella. Te cuento mi caso: ';
+  else if(/empezar/.test(ruta)) msg = 'Hola, Alma. Esta vez quiero empezar en serio. Te cuento mi caso: ';
+  else if(/(aviso-legal|privacidad|cookies)/.test(ruta)) msg = 'Hola, Alma. Tengo una consulta: ';
+  else msg = 'Hola, Alma. He estado mirando tu web y me he visto en lo que cuentas. Te cuento mi caso: ';
   document.querySelectorAll('a[href^="https://wa.me/' + WHATSAPP + '"]').forEach(function(a){
     if(a.hasAttribute('data-wa-test')) return;   /* el test pone su propio mensaje con el resultado */
     var t = '';
@@ -199,13 +199,13 @@ document.querySelectorAll('form[data-pendiente]').forEach(function(f){
     var m;
 
     if(f.id === 'f-reto'){
-      m = 'Hola Alma, me apunto al reto gratis de 7 días.\n\n';
+      m = 'Hola, Alma. Me apunto al reto gratis de 7 días.\n\n';
       m += 'Nombre: ' + (d.get('nombre') || '') + '\n';
       m += 'Lo que quiero conseguir: ' + texto(d.get('objetivo')) + '\n';
       m += 'Al terminar, ¿me cuentas cómo es la asesoría?: ' + (d.get('promo') ? 'sí' : 'no') + '\n';
       m += '\n(Enviado desde la web)';
     } else if(f.id === 'f-plaza'){
-      m = 'Hola Alma, quiero pre-inscribirme para una plaza.\n\n';
+      m = 'Hola, Alma. Quiero preinscribirme para empezar contigo.\n\n';
       m += 'Nombre: ' + (d.get('nombre') || '') + '\n';
       m += 'Teléfono: ' + (d.get('telefono') || '') + '\n';
       m += 'Correo: ' + (d.get('email') || '') + '\n';
@@ -218,7 +218,7 @@ document.querySelectorAll('form[data-pendiente]').forEach(function(f){
       if(sit) m += '\nMi situación:\n' + sit + '\n';
       m += '\n(Enviado desde la web)';
     } else {
-      m = 'Hola Alma, quiero la guía de los reyes de la proteína.\n\n';
+      m = 'Hola, Alma. Quiero la guía «Los reyes de la proteína».\n\n';
       m += 'Nombre: ' + (d.get('nombre') || '') + '\n';
       m += 'WhatsApp: ' + (d.get('telefono') || '') + '\n';
       if(d.get('email')) m += 'Correo: ' + d.get('email') + '\n';
@@ -762,7 +762,7 @@ function guardaSolicitud(f, d){
       var wa = res.querySelector('[data-wa-test]');
       if(wa){
         var marcadas = [].map.call(caja.querySelectorAll('.marca-t[aria-pressed="true"]'), function(m){ return '- ' + m.textContent.trim().split('. ')[0].replace(/\.$/, ''); });
-        wa.href = 'https://wa.me/34658937953?text=' + encodeURIComponent('Hola Alma, he hecho el test de tu web y me pasan ' + n + ' de ' + total + ':\n' + marcadas.join('\n') + '\n¿Lo vemos?');
+        wa.href = 'https://wa.me/34658937953?text=' + encodeURIComponent('Hola, Alma. He hecho el test de tu web y me pasan ' + n + ' de ' + total + ':\n' + marcadas.join('\n') + '\n¿Lo vemos?');
       }
     });
   });
@@ -1030,7 +1030,7 @@ function carrusel(caja, plano){
         : (obj === 'grasa'
           ? 'Al perder grasa voy a la parte alta: es cuando más fácil es perder músculo. Si tienes bastante grasa que perder, calcula con un peso intermedio entre el actual y tu objetivo.'
           : 'Para que te hagas una idea, 150 g de pechuga de pollo (pesada en crudo) son unos 33 g y dos huevos unos 13 g.');
-      var msg = 'Hola Alma, he usado tu calculadora de proteína: peso ' + peso + ' kg, ' + NOMBRES[obj] + ', y me salen unos ' + texto + ' g al día. ¿Me ayudas a montarlo con mi caso?';
+      var msg = 'Hola, Alma. He usado tu calculadora de proteína: peso ' + peso + ' kg, ' + NOMBRES[obj] + ', y me salen unos ' + texto + ' g al día. ¿Me ayudas a montarlo con mi caso?';
       var num = (typeof WHATSAPP !== 'undefined') ? WHATSAPP : '34658937953';
       wa.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
       vacio.hidden = true; lleno.hidden = false;
@@ -1066,7 +1066,7 @@ function carrusel(caja, plano){
       var semana = (peso * 0.005).toFixed(1).replace('.', ',') + '–' + (peso * 0.01).toFixed(1).replace('.', ',');
       r('ejemplo').textContent = 'Empieza por la cifra alta. Un buen ritmo es perder ' + semana + ' kg a la semana (media de varias mañanas). Si en tres semanas no baja, quita 100-200 kcal o suma pasos.';
       wa.hidden = !escrito;
-      var msg = 'Hola Alma, he usado tu calculadora de calorías: ' + edad + ' años, ' + peso + ' kg, ' + alt + ' cm. Me sale un mantenimiento de unas ' + red(mant) + ' kcal y un déficit de ' + a + '-' + b + ' kcal. ¿Me ayudas a montarlo con mi caso?';
+      var msg = 'Hola, Alma. He usado tu calculadora de calorías: ' + edad + ' años, ' + peso + ' kg, ' + alt + ' cm. Me sale un mantenimiento de unas ' + red(mant) + ' kcal y un déficit de ' + a + '-' + b + ' kcal. ¿Me ayudas a montarlo con mi caso?';
       var n = (typeof WHATSAPP !== 'undefined') ? WHATSAPP : '34658937953';
       wa.href = 'https://wa.me/' + n + '?text=' + encodeURIComponent(msg);
       vacio.hidden = true; lleno.hidden = false;
@@ -1124,7 +1124,7 @@ function carrusel(caja, plano){
       if(!total){ res.textContent = 'Escribe tus marcas de hoy y te digo en cuáles llegas y cuánto te falta en el resto.'; wa.hidden = true; return; }
       res.textContent = no.length ? 'Llegas en ' + si + ' de ' + total + '. Lo primero que trabajaría: ' + no[0].split(' (')[0].toLowerCase() + '.' : 'Llegas en las ' + total + ' que has puesto. Ahora toca tener margen para el día del examen.';
       wa.hidden = false;
-      var msg = 'Hola Alma, preparo Policía Local en Andalucía. He usado tu comprobación: llego en ' + si + ' de ' + total + ' pruebas' + (no.length ? '. Me falta: ' + no.join(', ') : '') + '. ¿Me ayudas a prepararlo?';
+      var msg = 'Hola, Alma. Preparo Policía Local en Andalucía. He usado tu comprobación: llego en ' + si + ' de ' + total + ' pruebas' + (no.length ? '. Me falta: ' + no.join(', ') : '') + '. ¿Me ayudas a prepararlo?';
       var n = (typeof WHATSAPP !== 'undefined') ? WHATSAPP : '34658937953';
       wa.href = 'https://wa.me/' + n + '?text=' + encodeURIComponent(msg);
     }

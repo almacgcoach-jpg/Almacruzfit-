@@ -327,7 +327,7 @@
   }
   function textoAlma(r) {
     var res = r.estado === 'incompleto' ? 'sin terminar' : (r.modo === 'puntos' ? r.cabeza + ' de media, ' : r.cabeza + ' pruebas, ') + ESTADOS[r.estado].toLowerCase();
-    return 'Hola Alma, he probado la calculadora de baremos para ' + etiquetaCuerpo(r) + '.\n' +
+    return 'Hola, Alma. He probado la calculadora de baremos para ' + etiquetaCuerpo(r) + '.\n' +
       'Mis marcas ahora: ' + (lineaMarcas(r) || '—') + '.\n' +
       'Resultado orientativo: ' + res + '.\n' +
       (r.floja ? 'Prueba más floja: ' + r.floja.nombre + '.\n' : '') +
