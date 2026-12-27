@@ -2,9 +2,21 @@
 (function(){
   document.querySelectorAll('[data-wa-builder]').forEach(function(c){
     var txt = c.querySelector('[data-wa-text]'), env = c.querySelector('[data-wa-send]'), tocado = false;
+    var OBJ = {
+      'perder grasa': 'Quiero perder grasa y que esta vez dure.',
+      'ganar músculo y fuerza': 'Quiero ganar músculo con un plan hecho para mí.',
+      'preparar las pruebas físicas de una oposición': 'Estoy preparando una oposición y quiero llegar bien a las pruebas físicas.',
+      'volver a empezar desde cero': 'Quiero empezar a entrenar desde cero y no sé por dónde.'
+    };
+    var MOD = {
+      'online': 'Me gustaría hacerlo online.',
+      'presencial en Madrid': 'Me gustaría entrenar en persona en Madrid.',
+      'presencial en Sevilla': 'Me gustaría entrenar en persona en Sevilla.',
+      'nose': 'Aún no sé si online o presencial.'
+    };
     function elegido(attr){ var b = c.querySelector('[data-' + attr + '][aria-pressed="true"]'); return b ? b.getAttribute('data-' + attr) : ''; }
     function monta(){
-      if(!tocado) txt.value = 'Hola Alma, quiero solicitar plaza. Busco ' + elegido('obj') + ' y ' + (elegido('mod') === 'nose' ? 'todavía no sé si online o presencial' : 'me interesa hacerlo ' + elegido('mod')) + '. ¿Tienes hueco este mes?';
+      if(!tocado) txt.value = 'Hola, Alma. Vengo de tu web. ' + (OBJ[elegido('obj')] || '') + ' ' + (MOD[elegido('mod')] || '') + ' ¿Qué necesitas saber de mí para empezar?';
       env.href = 'https://wa.me/34658937953?text=' + encodeURIComponent(txt.value);
     }
     c.querySelectorAll('.chip').forEach(function(b){
