@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MJv4MBPonoj+bIOUgCJhzQ6J3FjLB9v4/kv0+LjRcaU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2/6IK3nDon6Wgin20/EHcfibX2HvP1/BBDjWyCpi+FQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
@@ -108,6 +108,8 @@
     .acciones-guia{display:flex;gap:8px}
     .aviso-copiado{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;padding:10px 18px;border-radius:99px;background:#f6eef7;color:#0b0710;font-family:Archivo;font-weight:800;font-size:14px}
     .aviso-copiado[hidden]{display:none}
+    .aviso-app{margin:0;padding:12px 18px;background:#2a0f24;color:#f6eef7;font-family:Archivo,sans-serif;font-size:14px;line-height:1.45;text-align:center;border-bottom:1px solid rgba(255,90,176,.25)}
+    .aviso-app[hidden]{display:none}
     .pag{width:auto;max-width:820px;height:auto;min-height:0;margin:0 auto;padding:44px 22px 64px;border-bottom:1px solid rgba(255,255,255,.08)}
     .portada{min-height:auto;gap:22px}
     .portada h1{font-size:clamp(44px,12vw,82px);margin-top:10px}
@@ -169,12 +171,13 @@
 <nav class="barra-guia" aria-label="Opciones de la guía">
   <a href="../index.html" class="volver" aria-label="Volver a la web"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Volver a la web</span></a>
   <div class="acciones-guia">
-    <a class="pdf" href="los-reyes-de-la-proteina.pdf" target="_blank" rel="noopener" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>PDF</span></a>
+    <a class="pdf" href="los-reyes-de-la-proteina.pdf" download="los-reyes-de-la-proteina-alma-cruz.pdf" type="application/pdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>PDF</span></a>
     <button type="button" id="imprimir"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg><span>Imprimir</span></button>
     <button type="button" id="compartir"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartir</span></button>
   </div>
 </nav>
 <div class="aviso-copiado" id="copiado" role="status" hidden>Enlace copiado</div>
+<p class="aviso-app" id="aviso-app" hidden>¿No se descarga el PDF? Estás dentro de otra app. Toca <b>⋮</b> arriba a la derecha y elige <b>«Abrir en el navegador»</b> (o en Chrome / Safari), y vuelve a tocar <b>PDF</b>.</p>
 
 <!-- 1. Portada -->
 <section class="pag portada">
@@ -349,6 +352,8 @@
   if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   function arriba(){ window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; }
   arriba(); addEventListener('DOMContentLoaded', arriba); addEventListener('load', arriba); addEventListener('pageshow', arriba);
+  /* dentro de Instagram, Facebook, TikTok... el PDF no se descarga: se avisa de abrirlo en el navegador */
+  if(/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|Line\/|; wv\)/i.test(navigator.userAgent)) document.getElementById('aviso-app').hidden = false;
   document.getElementById('imprimir').addEventListener('click', function(){ window.print(); });
   document.getElementById('compartir').addEventListener('click', function(){
     /* se comparte la web, no la guía suelta: así quien la recibe deja también sus datos */

@@ -310,11 +310,22 @@ document.querySelectorAll('form[data-pendiente]').forEach(function(f){
       ok.appendChild(txt);
       var botones = document.createElement('div'); botones.className = 'ok-botones';
       if(pdf){
+        /* botón que descarga el PDF de verdad (antes llevaba a la página de la guía y no bajaba nada) */
+        var propia = pdf === 'guia/los-reyes-de-la-proteina.pdf';
         var d = document.createElement('a');
-        d.className = 'btn btn-grad'; var propia = pdf === 'guia/los-reyes-de-la-proteina.pdf';
-        d.href = propia ? 'guia/index.html' : pdf; if(!propia){ d.target = '_blank'; d.rel = 'noopener'; }
-        d.textContent = 'Ver la guía';
+        d.className = 'btn btn-grad'; d.href = pdf;
+        if(propia) d.setAttribute('download', 'los-reyes-de-la-proteina-alma-cruz.pdf');
+        else { d.target = '_blank'; d.rel = 'noopener'; }
+        d.textContent = 'Descargar el PDF';
         botones.appendChild(d);
+        if(propia){
+          var v = document.createElement('a');
+          v.className = 'btn btn-line'; v.href = 'guia/index.html';
+          v.textContent = 'Leerla aquí en la web';
+          botones.appendChild(v);
+        }
+        /* sin WhatsApp de por medio, la descarga empieza sola al enviar */
+        if(!urlWa && propia){ try { d.click(); } catch(e){} }
       }
       if(urlWa){
         var wa = document.createElement('a');
@@ -323,6 +334,12 @@ document.querySelectorAll('form[data-pendiente]').forEach(function(f){
         botones.appendChild(wa);
       }
       ok.appendChild(botones);
+      if(pdf && /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|Line\/|; wv\)/i.test(navigator.userAgent)){
+        /* dentro de Instagram, Facebook, TikTok... los PDF no se descargan: se explica cómo salir al navegador */
+        var nota = document.createElement('p'); nota.style.cssText = 'margin-top:10px;font-size:14px;opacity:.85';
+        nota.textContent = '¿No se descarga? Estás dentro de otra app: toca ⋮ arriba a la derecha, elige «Abrir en el navegador» y vuelve a pedirla. O léela aquí en la web.';
+        ok.appendChild(nota);
+      }
       ok.style.display = 'block';
     }
   });
