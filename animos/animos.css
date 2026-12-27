@@ -1,0 +1,56 @@
+:root{--bg:#09070C;--card:#14101A;--el:#1D1726;--ln:#2A2236;--tx:#F4F2F7;--tx2:#A9A0B5;--mg:#D92B7B;--mg2:#B81D65}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:500 16px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:40px}
+h1,h2{font-family:'Alma Cruz Condensed',Archivo,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.01em;line-height:.95;margin:0}
+h1{font-size:clamp(38px,9vw,64px);margin:14px 0 10px}
+h2{font-size:28px;margin:28px 0 12px}
+.cab{padding:22px 18px 6px;max-width:1100px;margin:0 auto}
+.cab p{color:var(--tx2);margin:0;max-width:620px}
+.sello{height:22px;display:block}
+.rejilla{max-width:1100px;margin:0 auto;padding:0 18px;display:grid;gap:8px 40px}
+@media(min-width:900px){.rejilla{grid-template-columns:1fr 1fr}.col-vista{position:sticky;top:0;align-self:start}}
+.grupo{margin:14px 0 8px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:600 15px Manrope;cursor:pointer;transition:transform .12s,background .15s}
+.chip:active{transform:scale(.96)}
+.chip.gordo{border-color:#5a2a44}
+.chip[aria-pressed=true]{background:var(--mg);border-color:var(--mg);color:#fff}
+.nota{color:var(--tx2);font-size:14px;margin:10px 0}
+.tipo{color:var(--tx2);margin:0 0 6px}.tipo b{color:var(--tx)}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input:not([type=radio]),textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--el);color:var(--tx);font:500 16px Manrope}
+textarea{resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--mg);outline-offset:1px}
+input[type=date]{color-scheme:dark}
+fieldset{border:0;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+legend{font-weight:700;font-size:14px;margin-bottom:8px;padding:0}
+.op{margin:0}.op input{position:absolute;opacity:0;pointer-events:none}
+.op span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--ln);background:var(--card);font-weight:600;cursor:pointer}
+.op input:checked+span{border-color:var(--mg);box-shadow:inset 0 0 0 1px var(--mg);color:#fff}
+.op input:focus-visible+span{outline:2px solid var(--mg)}
+.enlace{background:none;border:0;color:var(--tx2);text-decoration:underline;font:600 14px Manrope;padding:10px 0;cursor:pointer}
+.marco{background:repeating-conic-gradient(#1a1520 0 25%,#120e17 0 50%) 0 0/24px 24px;border:1px solid var(--ln);border-radius:16px;padding:12px;display:flex;justify-content:center}
+canvas{max-width:100%;max-height:70vh;height:auto;width:auto;display:block;border-radius:6px}
+.botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{flex:1 1 auto;min-height:52px;padding:12px 18px;border-radius:12px;border:0;background:var(--mg);color:#fff;font:700 16px Manrope;cursor:pointer;transition:transform .12s,background .15s}
+.btn:hover{background:var(--mg2)}.btn:active{transform:scale(.97)}
+.btn.sec{background:var(--el);border:1px solid var(--ln)}
+.btn[hidden]{display:none}
+.aviso{background:var(--el);border-left:3px solid var(--mg);padding:10px 12px;border-radius:8px;font-size:14px}
+.lista{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.lista li{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px}
+.lista p{margin:0 0 10px}
+.fila{display:flex;gap:8px;flex-wrap:wrap}
+.chico{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--ln);background:var(--el);color:var(--tx);font:600 14px Manrope;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.chico.wa{border-color:#2f6b4d;color:#bfead2}
+.frases-sueltas{max-width:1100px;margin:10px auto 0;padding:0 18px}
+@media(min-width:700px){.frases-sueltas .lista{grid-template-columns:1fr 1fr}}
+#impresion{display:none}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  body{background:#fff;padding:0}
+  body>*:not(#impresion){display:none!important}
+  #impresion{display:block;width:210mm;height:297mm}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

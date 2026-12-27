@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ánimos y reconocimientos · Panel de Alma</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#09070C">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fuentes.css">
+<link rel="stylesheet" href="../fonts/alma-cruz-condensed.css">
+<link rel="stylesheet" href="animos.css">
+</head>
+<body>
+<header class="cab">
+  <img src="img/alma-cruz-sello-claro.svg" alt="Alma Cruz" class="sello">
+  <h1>Ánimos y reconocimientos</h1>
+  <p>Elige qué celebras, escribe el nombre y mándaselo por WhatsApp. Nada de lo que escribes aquí se guarda ni sale de tu móvil.</p>
+</header>
+
+<main class="rejilla">
+  <section class="col-form">
+    <h2>1. ¿Qué celebras?</h2>
+    <p class="grupo">Días que lleva</p>
+    <div class="chips" id="chips-dias"></div>
+    <p class="grupo">Logros</p>
+    <div class="chips" id="chips-logros"></div>
+    <p class="grupo">Para que vuelva</p>
+    <div class="chips" id="chips-vuelta"></div>
+    <p class="nota">★ = diploma. Lo dejamos para los hitos grandes, así vale más.</p>
+
+    <h2>2. Personaliza</h2>
+    <p class="tipo">Vas a hacer: <b id="tipo-pieza"></b></p>
+    <label for="f-nombre">Nombre</label>
+    <input id="f-nombre" autocomplete="off" placeholder="Ej.: Lucía Martín" maxlength="40">
+    <div id="campo-titulo">
+      <label for="f-titulo">Título</label>
+      <input id="f-titulo" autocomplete="off" maxlength="60">
+    </div>
+    <div id="campo-detalle">
+      <label for="f-detalle">Detalle (opcional)</label>
+      <input id="f-detalle" autocomplete="off" maxlength="60" placeholder="Ej.: Policía Nacional 2027 · 5 dominadas">
+    </div>
+    <label for="f-frase">Tu frase</label>
+    <textarea id="f-frase" rows="3" maxlength="160"></textarea>
+    <label for="f-fecha">Fecha</label>
+    <input id="f-fecha" type="date">
+    <button type="button" class="enlace" id="b-restaurar">Volver a los textos de serie</button>
+
+    <fieldset>
+      <legend>Color</legend>
+      <label class="op"><input type="radio" name="estilo" value="oscuro" checked><span>Oscuro</span></label>
+      <label class="op"><input type="radio" name="estilo" value="claro"><span>Claro</span></label>
+      <label class="op"><input type="radio" name="estilo" value="magenta"><span>Magenta</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>Formato</legend>
+      <label class="op"><input type="radio" name="formato" value="historia" checked><span>Historia</span></label>
+      <label class="op"><input type="radio" name="formato" value="cuadrado"><span>Cuadrado</span></label>
+      <label class="op"><input type="radio" name="formato" value="medalla"><span>Medalla</span></label>
+      <label class="op" id="op-a4"><input type="radio" name="formato" value="a4"><span>Para imprimir</span></label>
+    </fieldset>
+  </section>
+
+  <section class="col-vista">
+    <h2>3. Envíalo</h2>
+    <div class="marco"><canvas id="lienzo" width="1080" height="1920" aria-label="Vista previa"></canvas></div>
+    <div class="botones">
+      <button type="button" class="btn" id="b-enviar">Enviar por WhatsApp</button>
+      <button type="button" class="btn sec" id="b-descargar">Guardar imagen</button>
+      <button type="button" class="btn sec" id="b-imprimir">Imprimir o PDF</button>
+    </div>
+    <p class="aviso" id="aviso" hidden></p>
+
+    <h2>Mensaje para acompañarlo</h2>
+    <p class="nota">Elige uno, o cámbialo a tu manera. Así no suena a plantilla.</p>
+    <ul class="lista" id="mensajes"></ul>
+  </section>
+</main>
+
+<section class="frases-sueltas">
+  <h2>Frases para cualquier día</h2>
+  <p class="nota">Para un estado de WhatsApp o un mensaje sin motivo.</p>
+  <ul class="lista" id="frases"></ul>
+</section>
+
+<img id="impresion" alt="">
+<script src="animos-datos.js"></script>
+<script src="animos.js"></script>
+</body>
+</html>

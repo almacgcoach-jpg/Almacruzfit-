@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /animos/
 
 Sitemap: https://almacruzfit.es/sitemap.xml
