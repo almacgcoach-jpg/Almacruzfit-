@@ -18,6 +18,7 @@
     function monta(){
       if(!tocado) txt.value = 'Hola, Alma. Vengo de tu web. ' + (OBJ[elegido('obj')] || '') + ' ' + (MOD[elegido('mod')] || '') + ' ¿Qué necesitas saber de mí para empezar?';
       env.href = 'https://wa.me/34658937953?text=' + encodeURIComponent(txt.value);
+      txt.style.height = 'auto'; txt.style.height = (txt.scrollHeight + 2) + 'px';
     }
     c.querySelectorAll('.chip').forEach(function(b){
       b.addEventListener('click', function(){
