@@ -131,3 +131,40 @@
     if(chip) chip.click();
   });
 })();
+
+/* 28-dic-2026: líneas del punto de la foto a su etiqueta (calculadas, para que casen en cualquier tamaño)
+   y encendido una a una cuando la foto entra en pantalla, una sola vez */
+(function(){
+  var c = document.querySelector('[data-info]'); if(!c) return;
+  var svg = c.querySelector('.info-lineas');
+  function traza(){
+    var r = c.getBoundingClientRect(); if(!r.width) return;
+    svg.setAttribute('viewBox', '0 0 ' + r.width.toFixed(1) + ' ' + r.height.toFixed(1));
+    [1, 2, 3].forEach(function(n){
+      var p = c.querySelector('.info-p-' + n).getBoundingClientRect(), e = c.querySelector('.info-et-' + n).getBoundingClientRect();
+      var px = p.left + p.width / 2 - r.left, py = p.top + p.height / 2 - r.top;
+      var l = e.left - r.left, t = e.top - r.top, rr = l + e.width, b = t + e.height;
+      var ex = Math.max(l, Math.min(rr, px)), ey = Math.max(t, Math.min(b, py));
+      /* codo: primero en vertical, luego a la etiqueta */
+      var pts = px.toFixed(1) + ',' + py.toFixed(1) + ' ' + px.toFixed(1) + ',' + ((ey === py) ? py : (ey > py ? t : b)).toFixed(1);
+      if(ey === py) pts = px.toFixed(1) + ',' + py.toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1);
+      else pts = px.toFixed(1) + ',' + py.toFixed(1) + ' ' + px.toFixed(1) + ',' + (ey > py ? t : b).toFixed(1);
+      if(px < l || px > rr){ /* el punto no cae encima ni debajo: va en diagonal al borde más cercano */
+        pts = px.toFixed(1) + ',' + py.toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1);
+      }
+      c.querySelector('.info-l-' + n).setAttribute('points', pts);
+    });
+  }
+  traza();
+  window.addEventListener('resize', traza);
+  window.addEventListener('load', traza);
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  c.querySelectorAll('.info-l').forEach(function(l){ l.setAttribute('pathLength', '100'); });
+  c.classList.add('prep');
+  var io = new IntersectionObserver(function(e){
+    if(!e[0].isIntersecting) return;
+    io.disconnect();
+    [1, 2, 3].forEach(function(n, i){ setTimeout(function(){ c.classList.add('on-' + n); }, 250 + i * 900); });
+  }, {threshold: .45});
+  io.observe(c);
+})();

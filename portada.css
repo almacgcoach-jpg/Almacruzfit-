@@ -246,3 +246,46 @@
 /* 27-dic noche (Alma): la foto de los bíceps en el círculo, más grande */
 .hero-miedo{gap:14px}
 .hero-miedo img{width:72px!important;height:72px!important;box-shadow:0 0 0 2px #D92B7B,0 0 0 5px rgba(217,43,123,.18)!important}
+
+/* 28-dic-2026 (Nelson «Publica»): la foto redonda con línea magenta y tres etiquetas que se encienden una a una
+   (idea de la «Infographic Experience»). Sustituye a las chapas de la foto. Sin JS o sin movimiento, todo se ve. */
+.hero .chapa{display:none!important}
+.info{position:absolute;inset:0;z-index:3;pointer-events:none}
+.info-lineas{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.info-l{fill:none;stroke:#D92B7B;stroke-width:.7;stroke-linecap:round;stroke-linejoin:round;stroke-width:2;filter:drop-shadow(0 0 3px rgba(217,43,123,.7))}
+.info-punto{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#D92B7B;box-shadow:0 0 0 4px rgba(217,43,123,.28),0 0 14px rgba(217,43,123,.8)}
+.info-et{position:absolute;margin:0;display:flex;flex-direction:column;gap:2px;max-width:42%;padding:9px 12px;border-radius:14px;
+  background:rgba(14,10,20,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(217,43,123,.55);
+  color:#F5F3F7;font-size:13.5px;font-weight:700;line-height:1.25;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.info-et b{font-size:11px;letter-spacing:.16em;color:#ff8fc0;font-weight:800}
+.info-et-1{right:-4%;top:45%}
+.info-et-2{left:-4%;top:88%}
+.info-et-3{left:-4%;top:2%;max-width:36%}
+@media (min-width:900px){.info-et{font-size:15px;padding:11px 15px}.info-et-1{right:-10%}.info-et-2,.info-et-3{left:-10%}}
+/* encendido una a una (solo si hay JS y movimiento) */
+.info.prep .info-l{stroke-dasharray:100;stroke-dashoffset:100}
+.info.prep .info-punto{transform:scale(0)}
+.info.prep .info-et{opacity:0;transform:translateY(8px)}
+.info.prep .info-l{transition:stroke-dashoffset .7s cubic-bezier(.23,1,.32,1)}
+.info.prep .info-punto{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.info.prep .info-et{transition:opacity .45s,transform .45s cubic-bezier(.23,1,.32,1)}
+.info.prep.on-1 .info-p-1,.info.prep.on-2 .info-p-2,.info.prep.on-3 .info-p-3{transform:none}
+.info.prep.on-1 .info-l-1,.info.prep.on-2 .info-l-2,.info.prep.on-3 .info-l-3{stroke-dashoffset:0;transition-delay:.2s}
+.info.prep.on-1 .info-et-1,.info.prep.on-2 .info-et-2,.info.prep.on-3 .info-et-3{opacity:1;transform:none;transition-delay:.6s}
+.info-punto::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(217,43,123,.6);opacity:0}
+.info.on-3 .info-punto::after{animation:infoLate 2.4s ease-out 1.2s 2}
+@keyframes infoLate{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.8)}}
+@media (prefers-reduced-motion:reduce){.info-punto::after{display:none}}
+/* 2ª: etiquetas de una línea, por dentro del borde en móvil; la línea se calcula hasta la etiqueta */
+.hero .escena,.hero .marco{overflow:visible!important}
+.info-et{white-space:nowrap;max-width:none!important}
+.info-et-3{left:-2%;top:1%}
+.info-et-1{right:-3%;top:47%}
+.info-et-2{left:-2%;top:auto;bottom:-3%}
+@media (max-width:640px){
+  .info-et{font-size:13px;padding:7px 11px;border-radius:12px}
+  .info-et b{font-size:10px}
+  .info-et-1{right:-1%}.info-et-2,.info-et-3{left:-1%}
+  .hero .escena{margin-bottom:22px}
+}
+.info{transform:translateZ(140px);transform-style:preserve-3d}
