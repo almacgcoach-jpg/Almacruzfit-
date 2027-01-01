@@ -5,6 +5,6 @@
 h1,h2,h3,.marca .n b{font-variation-settings:normal}
 h1,h2{text-transform:uppercase;letter-spacing:.01em!important;word-spacing:.06em}
 h3{word-spacing:.06em}
-h1{font-weight:900;font-size:clamp(58px,9vw,124px);line-height:.92}
+h1{font-weight:900;font-size:clamp(64px,9vw,124px);line-height:.92}
 h2{line-height:.95}
-.marca .n b{font-weight:900;letter-spacing:.06em;font-size:21px}
+.marca .n b{font-weight:900;letter-spacing:.06em;font-size:20px}

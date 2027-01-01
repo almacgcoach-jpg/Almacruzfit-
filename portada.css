@@ -1,17 +1,17 @@
 /* Portada corta (26-dic-2026, revisión Gemini, elegida por Nelson). Capa encima del resto de estilos. */
 /* hero: titular y botón en la primera pantalla del móvil; círculo más pequeño y debajo */
-.donde-arriba{order:-5;margin:0 0 14px!important;font-size:12px!important;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary)}
-.hero .avales{margin-top:14px!important;font-size:12px}
+.donde-arriba{order:-5;margin:0 0 16px!important;font-size:12px!important;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary)}
+.hero .avales{margin-top:16px!important;font-size:12px}
 @media (max-width:879px){
-  .hero{padding-top:22px!important}
+  .hero{padding-top:24px!important}
   .hero .hero-grid{display:flex!important;flex-direction:column}
   .hero .hero-grid>div:first-child{order:1}
-  .hero .escena{order:2;width:min(64vw,300px)!important;margin:14px auto 0!important}
-  .hero{padding-bottom:28px!important}
-  .hero h1{font-size:clamp(40px,11.5vw,56px)!important;margin-top:0!important}
+  .hero .escena{order:2;width:min(64vw,300px)!important;margin:16px auto 0!important}
+  .hero{padding-bottom:32px!important}
+  .hero h1{font-size:clamp(36px,11.5vw,64px)!important;margin-top:0!important}
   .hero .eslogan{margin-top:12px!important}
-  .hero .lead{margin-top:10px!important}
-  .hero .hero-cta{margin-top:18px!important}
+  .hero .lead{margin-top:8px!important}
+  .hero .hero-cta{margin-top:16px!important}
   .hero .chapa{display:none}
 }
 /* un solo énfasis: subrayado solo en titulares; en párrafos, negrita sin raya; frase de la foto sin contorno */
@@ -22,32 +22,32 @@
 .remate p,.remate p *{opacity:1!important;filter:none!important;color:var(--text-primary)}
 .remate p .grad{color:var(--accent-main)!important}
 /* planes */
-.precio-dia{margin:6px 0 0;font-size:13px;color:var(--text-secondary)}
-.nota-planes{margin:26px 0 0;max-width:640px;font-size:15px;color:var(--text-secondary);border-top:1px solid var(--border-subtle);padding-top:18px}
+.precio-dia{margin:8px 0 0;font-size:14px;color:var(--text-secondary)}
+.nota-planes{margin:24px 0 0;max-width:640px;font-size:16px;color:var(--text-secondary);border-top:1px solid var(--border-subtle);padding-top:16px}
 .nota-planes b{color:var(--text-primary)}
 /* constructor de mensaje */
-.constructor{margin-top:30px;padding:clamp(20px,3vw,30px);border:1px solid var(--accent-main);border-radius:20px;background:var(--bg-surface);display:grid;gap:14px;max-width:640px}
-.constructor-tit{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(20px,4.6vw,26px);text-transform:uppercase;line-height:1.1}
+.constructor{margin-top:32px;padding:clamp(16px,3vw,32px);border:1px solid var(--accent-main);border-radius:16px;background:var(--bg-surface);display:grid;gap:16px;max-width:640px}
+.constructor-tit{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(20px,4.6vw,28px);text-transform:uppercase;line-height:1.1}
 .c-label{display:block;margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid #3a3047;background:transparent;color:var(--text-primary);border-radius:99px;padding:10px 15px;font:inherit;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s}
+.chip{border:1px solid #3a3047;background:transparent;color:var(--text-primary);border-radius:99px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s}
 .chip[aria-pressed="true"]{background:var(--accent-main);border-color:var(--accent-main);color:#fff}
-.constructor textarea{width:100%;min-height:86px;border-radius:12px;border:1px solid #3a3047;background:var(--bg-base);color:var(--text-primary);padding:12px;font:inherit;font-size:15px;resize:vertical}
+.constructor textarea{width:100%;min-height:86px;border-radius:16px;border:1px solid #3a3047;background:var(--bg-base);color:var(--text-primary);padding:12px;font:inherit;font-size:16px;resize:vertical}
 .constructor .btn{justify-self:stretch}
 .c-nota{margin:0;font-size:12px;color:var(--text-muted)}
 .c-nota a{color:inherit}
-.form-largo{margin-top:22px}
+.form-largo{margin-top:24px}
 .form-largo>summary{cursor:pointer;color:var(--text-secondary);font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:8px 0}
-.form-largo[open]>summary{margin-bottom:10px}
+.form-largo[open]>summary{margin-bottom:8px}
 /* recursos compactos */
-.rec-lista{display:grid;gap:0;margin-top:22px;border-top:1px solid var(--border-subtle)}
-@media (min-width:760px){.rec-lista{grid-template-columns:1fr 1fr;column-gap:30px}}
+.rec-lista{display:grid;gap:0;margin-top:24px;border-top:1px solid var(--border-subtle)}
+@media (min-width:760px){.rec-lista{grid-template-columns:1fr 1fr;column-gap:32px}}
 .rec-lista a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 2px;border-bottom:1px solid var(--border-subtle);color:var(--text-primary);text-decoration:none}
 .rec-lista a b{font-weight:700}
-.rec-lista a span{font-size:13px;color:var(--text-secondary);white-space:nowrap}
+.rec-lista a span{font-size:14px;color:var(--text-secondary);white-space:nowrap}
 .rec-lista a:hover b{color:var(--accent-main)}
 /* variante sin triángulo */
-.rec-saltos{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.rec-saltos .btn{padding:10px 16px;font-size:14px}
+.rec-saltos{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.rec-saltos .btn{padding:8px 16px;font-size:14px}
 .hero .donde.donde-arriba{order:-5}
 
 /* foto redonda siempre nítida: sin efecto de entrada ni desenfoque al bajar (iba debajo de los botones y se veía a medias) */
@@ -67,17 +67,17 @@
 .pd-tu{background:#221a2b!important;color:var(--text-primary)}
 .pd-alma{background:rgba(217,43,123,.16)!important;border:1px solid rgba(217,43,123,.38);color:var(--text-primary)}
 /* 4. opiniones: la frase del cliente que ya iba subrayada, arriba y en grande; el resto más discreto */
-.resena .destacada{font-family:var(--display);font-weight:800;font-size:clamp(24px,6.4vw,32px);line-height:1.08;margin:6px 0 12px;color:var(--text-primary);text-transform:uppercase}
+.resena .destacada{font-family:var(--display);font-weight:800;font-size:clamp(24px,6.4vw,36px);line-height:1.08;margin:8px 0 12px;color:var(--text-primary);text-transform:uppercase}
 .resena .destacada::before{content:"«"}.resena .destacada::after{content:"»"}
-.resena.con-destacada blockquote{font-size:15px;color:var(--text-secondary)}
+.resena.con-destacada blockquote{font-size:16px;color:var(--text-secondary)}
 .resena.con-destacada blockquote .subr{color:var(--text-secondary)!important;font-weight:inherit}
 
 
 /* ---------- movimiento (27-dic-2026): el chat de ejemplo como un móvil en 3D (solo CSS, sin WebGL) ---------- */
 .pd-grid{perspective:1100px}
-.pd-chat{border-radius:34px!important;border:7px solid #241c2c!important;padding:44px 16px 22px!important;max-width:380px;justify-self:center;width:100%;
+.pd-chat{border-radius:24px!important;border:7px solid #241c2c!important;padding:48px 16px 24px!important;max-width:380px;justify-self:center;width:100%;
   box-shadow:0 30px 60px -30px rgba(0,0,0,.9),0 0 0 1px rgba(244,242,247,.08)!important;transform-origin:50% 60%}
-.pd-chat::before{content:"";position:absolute;top:12px;left:50%;width:84px;height:20px;margin-left:-42px;border-radius:12px;background:#0b080e}
+.pd-chat::before{content:"";position:absolute;top:12px;left:50%;width:84px;height:20px;margin-left:-40px;border-radius:16px;background:#0b080e}
 .pd-chat .pd-ej{top:46px!important}
 @media (prefers-reduced-motion:no-preference){
   .pd-chat.visto{transition:transform .25s linear}
@@ -93,8 +93,8 @@
 .paso::before{font-variant-numeric:tabular-nums}
 /* 27-dic-2026 (Nelson «Ok»): tramo de cifras y números del método con movimiento */
 /* cifras: «Periódicas» pasa a «1 a 1», y menos hueco entre bloques */
-.remate .wrap{padding-block:clamp(30px,5vw,52px)!important}
-.tira .celda{padding:18px 10px!important}
+.remate .wrap{padding-block:clamp(32px,5vw,48px)!important}
+.tira .celda{padding:16px 8px!important}
 .tira b{color:var(--text-primary)}
 /* números del método: cada uno sube al llegar su tarjeta; una línea magenta los une y avanza al bajar */
 .pasos{position:relative}
@@ -108,26 +108,26 @@
 }
 
 /* 27-dic-2026: tabla PDF / app / Alma y frase de cero presión */
-.tabla-comp{width:100%;border-collapse:separate;border-spacing:0;margin-top:clamp(26px,4vw,40px);font-size:13.5px;line-height:1.35;table-layout:fixed}
+.tabla-comp{width:100%;border-collapse:separate;border-spacing:0;margin-top:clamp(24px,4vw,40px);font-size:14px;line-height:1.35;table-layout:fixed}
 .tabla-comp th,.tabla-comp td{padding:12px 8px;border-bottom:1px solid var(--linea);text-align:center;vertical-align:middle}
-.tabla-comp thead th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#c9bfd6;font-weight:600;vertical-align:bottom}
+.tabla-comp thead th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#c9bfd6;font-weight:600;vertical-align:bottom}
 .tabla-comp tbody th{text-align:left;font-weight:600;color:var(--text-primary,#f5f3f7);width:38%}
 .tabla-comp td.no{color:#8f86a0}
 .tabla-comp td.med{color:#c9bfd6}
 .tabla-comp td.si{color:#fff;font-weight:700}
 .tabla-comp .alma{background:rgba(217,43,123,.14);color:#fff}
 .tabla-comp td.si{background:rgba(217,43,123,.14)}
-.tabla-comp thead th.alma{border-radius:12px 12px 0 0;color:#ff8fc0}
-.tabla-comp tbody tr:last-child td.si{border-radius:0 0 12px 12px}
+.tabla-comp thead th.alma{border-radius:16px 16px 0 0;color:#ff8fc0}
+.tabla-comp tbody tr:last-child td.si{border-radius:0 0 16px 16px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:600px){
-  .tabla-comp{font-size:12.5px}
-  .tabla-comp thead th{font-size:9.5px;letter-spacing:.04em}
-  .tabla-comp tbody th{width:34%;font-size:12.5px}
-  .tabla-comp th,.tabla-comp td{padding:10px 5px}
+  .tabla-comp{font-size:12px}
+  .tabla-comp thead th{font-size:12px;letter-spacing:.04em}
+  .tabla-comp tbody th{width:34%;font-size:12px}
+  .tabla-comp th,.tabla-comp td{padding:8px 4px}
 }
-.c-calma{margin-top:14px;font-weight:600;color:var(--text-primary,#f5f3f7);font-size:14px}
-.c-calma+.c-nota{margin-top:6px}
+.c-calma{margin-top:16px;font-weight:600;color:var(--text-primary,#f5f3f7);font-size:14px}
+.c-calma+.c-nota{margin-top:8px}
 /* 27-dic-2026: tarjetas de preinscripción como los números del método */
 .pre-item b{color:var(--accent-main)!important;-webkit-text-fill-color:currentColor;min-width:64px!important}
 @media (prefers-reduced-motion:no-preference){
@@ -136,22 +136,22 @@
   .pre-item:nth-child(2) b{transition-delay:.27s}.pre-item:nth-child(3) b{transition-delay:.39s}
 }
 /* 27-dic-2026: recursos gratis: detalle debajo, flecha y el reto destacado */
-.rec-lista a{display:grid!important;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:14px;row-gap:3px;align-items:center;padding:15px 4px!important;transition:background .2s}
+.rec-lista a{display:grid!important;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:16px;row-gap:3px;align-items:center;padding:16px 4px!important;transition:background .2s}
 .rec-lista a b{grid-column:1;line-height:1.3}
 .rec-lista a span{grid-column:1;white-space:normal!important}
-.rec-lista a::after{content:"";grid-column:2;grid-row:1/3;width:10px;height:10px;border-top:2px solid var(--accent-main);border-right:2px solid var(--accent-main);transform:rotate(45deg);margin-right:6px;transition:transform .2s}
+.rec-lista a::after{content:"";grid-column:2;grid-row:1/3;width:10px;height:10px;border-top:2px solid var(--accent-main);border-right:2px solid var(--accent-main);transform:rotate(45deg);margin-right:8px;transition:transform .2s}
 .rec-lista a:active{background:rgba(217,43,123,.08)}
 .rec-lista a:active::after,.rec-lista a:hover::after{transform:translateX(4px) rotate(45deg)}
-.rec-lista a.rec-destacado{background:rgba(217,43,123,.1);border-radius:12px;padding-inline:14px!important;margin-block:6px;border:1px solid rgba(217,43,123,.4)}
+.rec-lista a.rec-destacado{background:rgba(217,43,123,.1);border-radius:16px;padding-inline:16px!important;margin-block:8px;border:1px solid rgba(217,43,123,.4)}
 .rec-lista a.rec-destacado span{color:#ff8fc0;font-weight:600}
 #recursos{padding-bottom:clamp(40px,7vw,72px)!important}
 #candidatura .pre .pre-item b{color:#D92B7B!important;-webkit-text-fill-color:#D92B7B!important;background:none!important}
-.c-calma{font-weight:500!important;color:#c9bfd6!important;font-size:13.5px!important}
+.c-calma{font-weight:500!important;color:#c9bfd6!important;font-size:14px!important}
 /* 27-dic-2026: opiniones del mismo alto, «Leer entera» y flechas iguales */
 .resenas{align-items:start}
-.resenas .resena.corta blockquote{flex:none!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;overflow:hidden;min-height:calc(5 * 1.55em);margin-bottom:6px}
+.resenas .resena.corta blockquote{flex:none!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;overflow:hidden;min-height:calc(5 * 1.55em);margin-bottom:8px}
 .resenas .resena.abierta blockquote{display:block;-webkit-line-clamp:unset;overflow:visible}
-.resenas .resena.cabe blockquote{margin-bottom:28px}
+.resenas .resena.cabe blockquote{margin-bottom:32px}
 .leer-entera{align-self:flex-start;background:none;border:0;padding:4px 0;margin:0 0 16px;color:#ff8fc0;font:600 14px/1.2 var(--body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .flecha-ant svg{transform:scaleX(-1)}
 .carrusel-nav button svg,[aria-label="Foto anterior"] svg,[aria-label="Foto siguiente"] svg{display:block;margin:auto}
@@ -182,8 +182,8 @@
 /* 27-dic-2026: «En los tres planes» como lista en móvil, iconos en magenta liso que se dibujan uno tras otro */
 .incluye-grid svg,.incluye-grid svg *{stroke:#D92B7B!important}
 @media (max-width:719px){
-  .incluye-grid{gap:14px!important}
-  .incluye-grid div{display:grid;grid-template-columns:26px 1fr;gap:14px;align-items:center;text-align:left!important}
+  .incluye-grid{gap:16px!important}
+  .incluye-grid div{display:grid;grid-template-columns:26px 1fr;gap:16px;align-items:center;text-align:left!important}
   .incluye-grid svg{margin:0!important}
   .incluye-grid p{margin:0;text-align:left}
 }
@@ -199,24 +199,24 @@
 
 /* 27-dic-2026: primera pantalla con cara de Alma, línea que quita el miedo y «¿Qué quieres conseguir?» */
 .donde-corto{display:none}
-.hero-miedo{display:flex;align-items:center;gap:12px;margin:16px 0 0;font-size:15px;line-height:1.35;color:#c9bfd6}
+.hero-miedo{display:flex;align-items:center;gap:12px;margin:16px 0 0;font-size:16px;line-height:1.35;color:#c9bfd6}
 .hero-miedo img{width:44px;height:44px;border-radius:50%;flex:none;object-fit:cover;box-shadow:0 0 0 2px #D92B7B}
 .hero-miedo b{color:#F5F3F7;font-weight:700}
-.accesos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.accesos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
 .accesos-tit{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a99fb5;margin-right:2px}
-.accesos a{font-size:14px;font-weight:600;color:#F5F3F7;text-decoration:none;padding:8px 13px;border-radius:999px;border:1px solid rgba(217,43,123,.55);background:rgba(217,43,123,.08);transition:background .2s,transform .15s}
+.accesos a{font-size:14px;font-weight:600;color:#F5F3F7;text-decoration:none;padding:8px 16px;border-radius:999px;border:1px solid rgba(217,43,123,.55);background:rgba(217,43,123,.08);transition:background .2s,transform .15s}
 .accesos a:active,.accesos a:hover{background:#D92B7B;transform:scale(.97)}
 @media (max-width:640px){
   .donde-largo{display:none}.donde-corto{display:inline}
-  .hero .donde-arriba{margin-top:6px}
-  .hero h1{font-size:clamp(44px,12.4vw,58px)!important;line-height:.98!important;margin-top:8px!important}
+  .hero .donde-arriba{margin-top:8px}
+  .hero h1{font-size:clamp(48px,12.4vw,64px)!important;line-height:.98!important;margin-top:8px!important}
   .hero .lead{order:5}
   .hero-grid > div:first-child{display:flex;flex-direction:column}
-  .hero .eslogan{margin-top:10px!important;font-size:16px!important}
+  .hero .eslogan{margin-top:8px!important;font-size:16px!important}
   .hero .hero-cta{margin-top:16px!important}
   .hero .hero-cta .btn-line{display:none}
-  .hero .lead{margin-top:22px}
-  .accesos{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding:2px 20px 4px}
+  .hero .lead{margin-top:24px}
+  .accesos{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 4px}
   .accesos::-webkit-scrollbar{display:none}
   .accesos a{white-space:nowrap;flex:none}
 }
@@ -226,17 +226,17 @@
   .hero .donde-arriba{order:0}.hero h1{order:1}.hero .eslogan{order:2}.hero .hero-cta{order:3}
   .hero-miedo{order:4}.metas{order:5}.hero .lead{order:6}.hero .hero-nota{order:7}.hero .avales{order:8}
 }
-.metas{margin-top:14px;order:5}
+.metas{margin-top:16px;order:5}
 .metas .accesos-tit{margin:0 0 8px;white-space:nowrap}
 .metas .accesos{margin-top:0}
-.accesos button{font:600 14px/1 inherit;font-family:inherit;color:#F5F3F7;padding:10px 14px;border-radius:999px;border:1px solid rgba(217,43,123,.55);background:rgba(217,43,123,.08);cursor:pointer;transition:background .2s,transform .15s;white-space:nowrap;flex:none}
+.accesos button{font:600 14px/1 inherit;font-family:inherit;color:#F5F3F7;padding:8px 16px;border-radius:999px;border:1px solid rgba(217,43,123,.55);background:rgba(217,43,123,.08);cursor:pointer;transition:background .2s,transform .15s;white-space:nowrap;flex:none}
 .accesos button[aria-expanded=true]{background:#D92B7B;border-color:#D92B7B}
 .accesos button:active{transform:scale(.97)}
-.meta-panel{margin-top:12px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:#120d18;padding:6px 14px 14px;animation:metaIn .3s cubic-bezier(.23,1,.32,1)}
+.meta-panel{margin-top:12px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:#120d18;padding:8px 16px 16px;animation:metaIn .3s cubic-bezier(.23,1,.32,1)}
 @keyframes metaIn{from{opacity:0;transform:translateY(-6px)}}
-.meta-fila{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);color:#F5F3F7;text-decoration:none;font-size:15px;line-height:1.35}
+.meta-fila{display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07);color:#F5F3F7;text-decoration:none;font-size:16px;line-height:1.35}
 .meta-fila::after{content:none}
-.meta-tipo{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#D92B7B;font-weight:700}
+.meta-tipo{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#D92B7B;font-weight:700}
 .meta-op{font-style:normal;color:#d9d0e4}
 .meta-btn{display:flex;justify-content:center;margin-top:12px;width:100%}
 @media (prefers-reduced-motion:reduce){.meta-panel{animation:none}}
@@ -244,7 +244,7 @@
 .meta-pag{font-weight:700}
 
 /* 27-dic noche (Alma): la foto de los bíceps en el círculo, más grande */
-.hero-miedo{gap:14px}
+.hero-miedo{gap:16px}
 .hero-miedo img{width:72px!important;height:72px!important;box-shadow:0 0 0 2px #D92B7B,0 0 0 5px rgba(217,43,123,.18)!important}
 
 /* 28-dic-2026 (Nelson «Publica»): la foto redonda con línea magenta y tres etiquetas que se encienden una a una
@@ -253,15 +253,15 @@
 .info{position:absolute;inset:0;z-index:3;pointer-events:none}
 .info-lineas{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .info-l{fill:none;stroke:#D92B7B;stroke-width:.7;stroke-linecap:round;stroke-linejoin:round;stroke-width:2;filter:drop-shadow(0 0 3px rgba(217,43,123,.7))}
-.info-punto{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#D92B7B;box-shadow:0 0 0 4px rgba(217,43,123,.28),0 0 14px rgba(217,43,123,.8)}
-.info-et{position:absolute;margin:0;display:flex;flex-direction:column;gap:2px;max-width:42%;padding:9px 12px;border-radius:14px;
+.info-punto{position:absolute;width:12px;height:12px;margin:-8px 0 0 -8px;border-radius:50%;background:#D92B7B;box-shadow:0 0 0 4px rgba(217,43,123,.28),0 0 14px rgba(217,43,123,.8)}
+.info-et{position:absolute;margin:0;display:flex;flex-direction:column;gap:2px;max-width:42%;padding:8px 12px;border-radius:16px;
   background:rgba(14,10,20,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(217,43,123,.55);
-  color:#F5F3F7;font-size:13.5px;font-weight:700;line-height:1.25;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-.info-et b{font-size:11px;letter-spacing:.16em;color:#ff8fc0;font-weight:800}
+  color:#F5F3F7;font-size:14px;font-weight:700;line-height:1.25;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.info-et b{font-size:12px;letter-spacing:.16em;color:#ff8fc0;font-weight:800}
 .info-et-1{right:-4%;top:45%}
 .info-et-2{left:-4%;top:88%}
 .info-et-3{left:-4%;top:2%;max-width:36%}
-@media (min-width:900px){.info-et{font-size:15px;padding:11px 15px}.info-et-1{right:-10%}.info-et-2,.info-et-3{left:-10%}}
+@media (min-width:900px){.info-et{font-size:16px;padding:12px 16px}.info-et-1{right:-10%}.info-et-2,.info-et-3{left:-10%}}
 /* encendido una a una (solo si hay JS y movimiento) */
 .info.prep .info-l{stroke-dasharray:100;stroke-dashoffset:100}
 .info.prep .info-punto{transform:scale(0)}
@@ -283,9 +283,9 @@
 .info-et-1{right:-3%;top:47%}
 .info-et-2{left:-2%;top:auto;bottom:-3%}
 @media (max-width:640px){
-  .info-et{font-size:13px;padding:7px 11px;border-radius:12px}
-  .info-et b{font-size:10px}
+  .info-et{font-size:14px;padding:8px 12px;border-radius:16px}
+  .info-et b{font-size:12px}
   .info-et-1{right:-1%}.info-et-2,.info-et-3{left:-1%}
-  .hero .escena{margin-bottom:22px}
+  .hero .escena{margin-bottom:24px}
 }
 .info{transform:translateZ(140px);transform-style:preserve-3d}

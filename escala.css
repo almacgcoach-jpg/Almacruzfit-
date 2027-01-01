@@ -1,0 +1,71 @@
+/* ================================================================
+   ESCALA ÚNICA · prueba 1-ene-2027
+   Una sola regla de medidas para toda la web (idea de los sistemas
+   de diseño de Apple, Google Material, IBM Carbon, Microsoft Fluent,
+   Atlassian y Ant Design). No cambia letra, colores ni triángulo.
+
+   Letras ....... 12 · 14 · 16 · 18 · 20 · 24 · 28 · 36 · 48  (+ titular de portada)
+   Espacios ..... 4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 · 64 … (de 4 en 4 y de 8 en 8)
+   Redondeos .... 8 (pequeño) · 16 (tarjetas) · 24 (grandes) · píldora
+   Columnas ..... móvil 4 columnas, margen 16, separación 16
+                  escritorio 12 columnas, máximo 1080
+   Toques ....... mínimo 44 × 44 px (Apple); botones principales 48 (Material)
+   Lectura ...... texto de leer a 16 px como mínimo, interlineado 1,5
+   ================================================================ */
+:root{
+  --e-1:4px;--e-2:8px;--e-3:12px;--e-4:16px;--e-6:24px;--e-8:32px;--e-10:40px;--e-12:48px;--e-16:64px;
+  --t-12:12px;--t-14:14px;--t-16:16px;--t-18:18px;--t-20:20px;--t-24:24px;--t-28:28px;--t-36:36px;--t-48:48px;
+  --r-s:8px;--r-m:16px;--r-l:24px;--r-pill:999px;
+  --toque:44px;--toque-principal:48px;
+  --col-margen:16px;--col-hueco:16px
+}
+
+/* ---- letras que quedaban fuera de la escala ---- */
+button,input,select,textarea{font-size:var(--t-16)}
+.accesos button,.chip{font-size:var(--t-14)}
+.remate p{font-size:var(--t-24)}
+#opiniones .destacada{font-size:var(--t-24)}
+.sub-plan{font-size:var(--t-16)!important}
+#planes .precio-pide b{font-size:var(--t-48)}
+#f-plaza small{font-size:var(--t-12)}
+.calc-res b{font-size:var(--t-48)}
+.ver-op,.ver-op span{font-size:var(--t-16)}
+.ver-listo{font-size:var(--t-16)}
+
+/* ---- columnas: el mismo margen lateral en todas las cajas ---- */
+.wrap{padding-left:max(var(--col-margen),env(safe-area-inset-left,0px));padding-right:max(var(--col-margen),env(safe-area-inset-right,0px))}
+
+/* ---- zonas táctiles de 44 px como mínimo ---- */
+.hamb{width:var(--toque-principal);height:var(--toque-principal)}
+.marca{min-height:var(--toque);display:inline-flex;align-items:center}
+.btn{min-height:var(--toque-principal)}
+.accesos button,.chip{min-height:var(--toque)}
+.leer-entera{min-height:var(--toque);display:inline-flex;align-items:center}
+.carrusel-puntos{gap:0}
+.carrusel-puntos button{width:var(--toque)!important;height:var(--toque)!important}
+.copiar{min-height:var(--toque)}
+.ver-abrir{min-height:var(--toque)}
+.sonido{min-width:var(--toque);min-height:var(--toque)}
+details>summary{min-height:var(--toque)}
+.pie nav{gap:0!important}
+.pie nav a,.pie-legal a{display:inline-flex;align-items:center;min-height:var(--toque)}
+.pie-legal{row-gap:0}
+a.ed-grafica-pie,.ed-grafica-pie a,p>a:only-child{display:inline-flex;align-items:center;min-height:var(--toque)}
+.pie nav>span{display:flex;align-items:center;min-height:var(--toque)}
+.pie-legal{align-items:center}
+.ver-abrir{font-size:var(--t-14)}
+/* pie: 2 columnas en móvil para que los toques de 44 px no alarguen la página */
+@media (max-width:759px){.pie-col:not(:last-child) nav{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--e-4)}}
+
+/* 1-ene: «¿Qué quieres conseguir?» se ve entero, sin deslizar (2 × 2) */
+@media (max-width:899px){
+  .accesos{display:grid!important;grid-template-columns:1fr 1fr;gap:var(--e-2);overflow:visible!important;margin-inline:0!important;padding:0!important}
+  .accesos button{width:100%;white-space:normal;padding-inline:var(--e-2)}
+}
+/* 1-ene: la etiqueta 03 va encima de la foto, sin tapar la cara ni el texto de arriba */
+@media (max-width:899px){.hero .escena{margin-top:calc(var(--e-16) + var(--e-10))!important}}
+.info-p-3{top:7%!important}
+.info-et-3{top:auto!important;bottom:calc(100% + var(--e-2));left:50%!important;transform:translateX(-50%)}
+.info.prep .info-et-3{transform:translate(-50%,8px)}
+.info.prep.on-3 .info-et-3{transform:translateX(-50%)}
+.desliza{font-size:var(--t-12);letter-spacing:.04em;opacity:.75;margin:0 0 var(--e-2)}

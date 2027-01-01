@@ -1355,3 +1355,16 @@ function carrusel(caja, plano){
     document.body.insertBefore(d, document.body.firstChild);
   }).catch(function(){});
 })();
+
+/* 1-ene-2027: avisa con una línea cuando una tabla o galería se desliza de lado (no todo el mundo lo adivina) */
+(function(){
+  function marca(){
+    document.querySelectorAll('.articulo table,.tabla-scroll,.galeria-tarima').forEach(function(e){
+      var sobra = e.scrollWidth > e.clientWidth + 4;
+      var p = e.previousElementSibling, tiene = p && p.classList && p.classList.contains('desliza');
+      if(sobra && !tiene){ var d = document.createElement('p'); d.className = 'desliza'; d.textContent = 'Desliza de lado para ver más →'; e.parentNode.insertBefore(d, e); }
+      else if(!sobra && tiene){ p.remove(); }
+    });
+  }
+  addEventListener('load', marca); addEventListener('resize', marca);
+})();
